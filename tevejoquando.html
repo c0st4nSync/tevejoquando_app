@@ -262,7 +262,8 @@ dialog h3{font-size:var(--font-size-3xl);margin-bottom:var(--space-8)}
     <section class="card">
       <h3>Próximos compromissos</h3>
       <div id="proximos"></div>
-      <button class="ghost" id="exportAll" style="width:100%;margin-top:var(--space-6)">Enviar todos para o celular</button>
+      <label class="field" style="flex-direction:row;align-items:center;gap:var(--space-2);margin-top:var(--space-6);font-weight:500"><input type="checkbox" id="incluirNos"> Incluir os compromissos de Nós</label>
+      <button class="ghost" id="exportAll" style="width:100%">Enviar meus compromissos para o celular</button>
       <p class="muted" style="margin-bottom:0">Baixa um arquivo .ics com os avisos. Abra esse arquivo no celular (envie por WhatsApp ou e-mail, se estiver no computador) e adicione à agenda.</p>
     </section>
 
@@ -844,9 +845,11 @@ function downloadIcs(events, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 $('exportAll').onclick = () => {
-  const list = live(state.events).filter(e => e.date >= todayStr());
-  if (!list.length) return alert('Não há compromissos futuros para enviar.');
-  downloadIcs(list, 'Te vejo quando');
+  // os seus compromissos; "Nós" só se a caixa estiver marcada (nunca os da outra pessoa)
+  const comNos = $('incluirNos').checked;
+  const list = live(state.events).filter(e => e.date >= todayStr() && (e.who === state.me || (comNos && e.who === 'ambos')));
+  if (!list.length) return alert('Não há compromissos para frente para enviar.');
+  downloadIcs(list, 'Meus compromissos - ' + nameOf(state.me));
 };
 // ---------- Navegação ----------
 function shiftWeek(n) { const d = parseYmd(selected); d.setDate(d.getDate() + n); selected = ymd(d); cur = parseYmd(selected); cur.setDate(1); }
