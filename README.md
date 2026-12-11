@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# Te vejo quando?
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Calendário para casais: compromissos com cores, próximos encontros, ideias de encontro, importação de Google Agenda e iCloud, e sincronização entre dois celulares por código. Funciona no computador e no celular.
 
-Currently, two official plugins are available:
+![Logo](logo.svg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Identidade
 
-## React Compiler
+- **Logo:** cartão de calendário com dois círculos que se encontram (duas pessoas, um encontro) e uma estrela de destaque.
+- **Cores:** Ink `#2B1E3D` · Roxo `#7B3FE4` · Rosa `#D63B7A` · Lilás `#F3EEFB` · Estrela `#FFE27A`.
+- **Tipografia:** Fraunces (títulos, itálico) e Nunito (texto e botões), ambas do Google Fonts (licença livre).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Como rodar
 
-## Expanding the Oxlint configuration
+Windows: dê dois cliques em `iniciar.bat`. Na primeira vez ele instala as dependências e gera o site. Depois abre `http://localhost:8321`.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Manualmente:
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+cd app
+npm install
+npm run build
+cd ..
+node server.js
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Para desenvolver com recarga automática: `cd app` e `npm run dev`. O `/ical` é encaminhado para o servidor local.
+
+## Dados
+
+Os dados ficam no navegador de cada pessoa (localStorage). Para sincronizar, copie o código de um celular e cole no outro, em "Sincronizar entre os dois". A importação por link precisa do `server.js`, porque o navegador não consegue buscar o .ics sozinho.
+
+## Estrutura
+
+- `app/`: código React + TypeScript + Tailwind + shadcn/ui.
+- `server.js`: serve o build e busca links .ics.
+- `tevejoquando.html`: versão anterior em HTML puro, mantida como referência.

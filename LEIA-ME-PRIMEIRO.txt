@@ -1,0 +1,44 @@
+PUBLICAR O SITE NO GITHUB (passo a passo)
+==========================================
+
+Esta pasta tem tudo o que precisa para subir o site no repositório
+https://github.com/c0st4nsync/tevejoquando (confirme o nome do repositório).
+
+O QUE TEM AQUI
+- .github/workflows/pages.yml  -> faz o build e publica o site sozinho
+- app/                          -> código do calendário (React)
+- README.md, server.js, iniciar.bat, logo.svg etc. -> arquivos do projeto
+- Nada de node_modules, dist ou .git (o GitHub gera o build).
+
+PASSO 1 - Trocar a fonte do GitHub Pages
+1. Abra https://github.com/c0st4nsync/tevejoquando/settings/pages
+2. Em "Build and deployment" -> "Source", escolha "GitHub Actions".
+   (Se ficar em "Deploy from a branch", o site continua mostrando a página antiga.)
+
+PASSO 2 - Enviar os arquivos
+Opção A (mais simples, pelo navegador):
+1. Abra https://github.com/c0st4nsync/tevejoquando
+2. Clique em "Add file" -> "Upload files".
+3. Arraste TODO o conteúdo desta pasta (não a pasta em si: os arquivos e as pastas
+   .github e app). O GitHub aceita até 100 arquivos por envio; esta pasta tem 62.
+4. Confira se apareceram as pastas ".github" e "app" e os arquivos na raiz.
+5. Em "Commit changes", clique em "Commit changes" (na branch main).
+
+Opção B (GitHub Desktop): abra o repositório, copie os arquivos desta pasta
+para dentro dele e faça commit + push.
+
+PASSO 3 - Esperar o publicador
+1. Abra a aba "Actions" do repositório. Espere aparecer "Publicar no GitHub Pages"
+   com um check verde (uns 1 a 2 minutos).
+2. Abra https://c0st4nsync.github.io/tevejoquando/
+
+SE DER ERRO
+- Action vermelha: clique nela e me envie o texto do erro.
+- Site ainda mostrando a página antiga: recarregue com Ctrl+F5 e confira o PASSO 1.
+- Tela em branco: abra o console do navegador (F12) e me envie a mensagem.
+
+DEPOIS DE PUBLICADO
+- No celular, abra o link no Chrome (Android) ou Safari (iPhone).
+- Para usar offline, abra o site uma vez com internet. Depois ele funciona sem internet.
+- Adicionar à tela inicial: no Chrome, menu (⋮) -> "Instalar app"; no Safari, Compartilhar -> "Adicionar à Tela de Início".
+- Os dados ficam em cada celular. Para sincronizar entre os dois, use "Sincronizar entre os dois" no app.
