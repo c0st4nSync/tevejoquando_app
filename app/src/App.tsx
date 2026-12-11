@@ -3,6 +3,7 @@ import { CalendarPlus, Download } from 'lucide-react'
 import { Toaster } from '@/components/ui/sonner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Checkbox } from '@/components/ui/checkbox'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { Wordmark } from '@/components/calendario/Logo'
 import { CalendarGrid, type View } from '@/components/calendario/CalendarGrid'
@@ -30,6 +31,7 @@ export default function App() {
   const [toDelete, setToDelete] = useState<Event | null>(null)
   const [pick, setPick] = useState<PickRequest | null>(null)
   const [, force] = useState(0)
+  const [incluirNos, setIncluirNos] = useState(false)
 
   const pickItems: Picker = useCallback((items) => new Promise(resolve => setPick({ items, resolve })), [])
 
@@ -124,12 +126,17 @@ export default function App() {
 
         <aside className="flex min-w-0 flex-col gap-5">
           <Upcoming state={state} onOpen={ev => { setSelected(ev.date); const d = parseYmd(ev.date); d.setDate(1); setCursor(d) }} />
+          <label className="flex min-h-11 items-center gap-2 text-sm font-medium">
+            <Checkbox checked={incluirNos} onCheckedChange={v => setIncluirNos(!!v)} aria-label="Incluir os compromissos de Nós" />
+            Incluir os compromissos de Nós
+          </label>
           <Button variant="outline" className="min-h-11" onClick={() => {
-            const list = live(state.events).filter(e => e.date >= todayStr())
-            if (!list.length) return toast('Não há compromissos futuros para enviar.')
-            downloadIcs(list, 'Te vejo quando')
+            // só os seus compromissos; "Nós" só se a caixa estiver marcada (nunca os da outra pessoa)
+            const list = live(state.events).filter(e => e.date >= todayStr() && (e.who === state.me || (incluirNos && e.who === 'ambos')))
+            if (!list.length) return toast('Não há compromissos para frente para enviar.')
+            downloadIcs(list, 'Meus compromissos - ' + state.names[state.me])
           }}>
-            <Download data-icon="inline-start" /> Enviar todos para o celular
+            <Download data-icon="inline-start" /> Enviar meus compromissos para o celular
           </Button>
           <IdeasCard state={state} commit={commit} />
           <ImportCard state={state} commit={commit} pick={pickItems} onChanged={() => force(n => n + 1)} />

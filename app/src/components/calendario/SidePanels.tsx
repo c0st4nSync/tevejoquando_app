@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Dice5, Upload, X } from 'lucide-react'
+import { Dice5, Download, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -62,6 +62,17 @@ export function IdeasCard({ state, commit }: { state: AppState; commit: Commit }
           </Button>
           <input ref={fileRef} type="file" accept=".txt,text/plain" className="sr-only" tabIndex={-1} aria-label="Arquivo de ideias"
             onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = '' }} />
+          <Button variant="outline" className="min-h-11 justify-start" onClick={() => {
+            // uma ideia por linha, no mesmo formato que a importação lê
+            const lista = list.map(i => i.text).sort((a, b) => a.localeCompare(b, 'pt-BR'))
+            if (!lista.length) return toast('Não há ideias para exportar.')
+            const url = URL.createObjectURL(new Blob([lista.join('\r\n') + '\r\n'], { type: 'text/plain;charset=utf-8' }))
+            const a = document.createElement('a')
+            a.href = url; a.download = 'ideias de encontros.txt'; a.click()
+            setTimeout(() => URL.revokeObjectURL(url), 1000)
+          }}>
+            <Download data-icon="inline-start" /> Exportar ideias (.txt)
+          </Button>
         </div>
         <ul className="flex flex-col gap-1">
           {list.length === 0 && <li className="text-sm text-muted-foreground">Adicione ideias de encontro aqui.</li>}
