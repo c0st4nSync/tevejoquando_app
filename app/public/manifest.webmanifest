@@ -1,0 +1,13 @@
+{
+  "name": "Te vejo quando?",
+  "short_name": "Te vejo quando?",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EEFB",
+  "theme_color": "#7B3FE4",
+  "icons": [
+    { "src": "./logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
