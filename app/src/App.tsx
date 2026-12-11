@@ -10,7 +10,7 @@ import { EventCard } from '@/components/calendario/EventCard'
 import { EventDialog, type Draft } from '@/components/calendario/EventDialog'
 import { ImportPicker } from '@/components/calendario/ImportPicker'
 import { Upcoming } from '@/components/calendario/Upcoming'
-import { IdeasCard, ImportCard, PeopleCard, SyncCard } from '@/components/calendario/SidePanels'
+import { BackupCard, IdeasCard, ImportCard, PeopleCard, SyncCard } from '@/components/calendario/SidePanels'
 import { useCalendarState } from '@/hooks/useCalendarState'
 import { addDays, dayDiff, fmtLong, parseYmd, todayStr, ymd } from '@/lib/dates'
 import { eventsOn, live } from '@/lib/storage'
@@ -134,6 +134,7 @@ export default function App() {
           <IdeasCard state={state} commit={commit} />
           <ImportCard state={state} commit={commit} pick={pickItems} onChanged={() => force(n => n + 1)} />
           <PeopleCard state={state} commit={commit} />
+          <BackupCard state={state} commit={commit} />
           <SyncCard state={state} commit={commit} />
         </aside>
       </main>

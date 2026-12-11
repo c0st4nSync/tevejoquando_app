@@ -160,6 +160,58 @@ export function ImportCard({ state, commit, pick, onChanged }: { state: AppState
   )
 }
 
+// ----- Backup em arquivo -----
+// Salva tudo (eventos e ideias) num .json. No iPhone abre o menu de compartilhar (ex.: Arquivos → iCloud Drive).
+export function BackupCard({ state, commit }: { state: AppState; commit: Commit }) {
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  async function salvar() {
+    const nome = `te-vejo-quando-backup-${new Date().toISOString().slice(0, 10)}.json`
+    const arquivo = new File([JSON.stringify({ events: state.events, ideas: state.ideas, names: state.names, me: state.me, versao: 1 }, null, 2)], nome, { type: 'application/json' })
+    try {
+      if (navigator.canShare?.({ files: [arquivo] })) await navigator.share({ files: [arquivo], title: nome })
+      else {
+        const a = document.createElement('a')
+        a.href = URL.createObjectURL(arquivo); a.download = nome
+        document.body.appendChild(a); a.click()
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500)
+      }
+      toast('Backup salvo.')
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return
+      toast.error('Não consegui salvar o backup.')
+    }
+  }
+
+  async function restaurar(file: File) {
+    try {
+      const inc = JSON.parse(await file.text())
+      if (!inc || typeof inc.events !== 'object' || typeof inc.ideas !== 'object') throw new Error('formato')
+      const dry = structuredClone(state)
+      const n = merge(dry.events, inc.events) + merge(dry.ideas, inc.ideas)
+      commit(d => { merge(d.events, inc.events); merge(d.ideas, inc.ideas) })
+      toast(`Backup carregado. ${n} item(ns) atualizado(s).`)
+    } catch {
+      toast.error('Esse arquivo não é um backup do calendário.')
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader><CardTitle className="font-display text-xl italic">Backup</CardTitle></CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <p className="text-sm text-muted-foreground">Salve um arquivo com todos os compromissos e ideias. No iPhone, escolha "Salvar em Arquivos" para guardar no iCloud Drive. Para restaurar, escolha o arquivo salvo.</p>
+        <Button className="min-h-11" onClick={salvar}>Salvar backup</Button>
+        <Button variant="outline" className="min-h-11" onClick={() => fileRef.current?.click()}>
+          <Upload data-icon="inline-start" /> Carregar backup
+        </Button>
+        <input ref={fileRef} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-label="Arquivo de backup"
+          onChange={e => { const f = e.target.files?.[0]; if (f) restaurar(f); e.target.value = '' }} />
+      </CardContent>
+    </Card>
+  )
+}
+
 // ----- Sincronizar por código -----
 export function SyncCard({ state, commit }: { state: AppState; commit: Commit }) {
   const code = encode({ events: state.events, ideas: state.ideas })
