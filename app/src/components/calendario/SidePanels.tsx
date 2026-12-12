@@ -179,17 +179,27 @@ export function BackupCard({ state, commit }: { state: AppState; commit: Commit 
   async function salvar() {
     const nome = `te-vejo-quando-backup-${new Date().toISOString().slice(0, 10)}.json`
     const arquivo = new File([JSON.stringify({ events: state.events, ideas: state.ideas, names: state.names, me: state.me, versao: 1 }, null, 2)], nome, { type: 'application/json' })
+    // Tenta o menu de compartilhar (iPhone/Android). Se não estiver disponível ou falhar
+    // (ex.: navegador de computador), cai para o download direto do arquivo.
+    let compartilhado = false
     try {
-      if (navigator.canShare?.({ files: [arquivo] })) await navigator.share({ files: [arquivo], title: nome })
-      else {
-        const a = document.createElement('a')
-        a.href = URL.createObjectURL(arquivo); a.download = nome
-        document.body.appendChild(a); a.click()
-        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500)
+      if (navigator.canShare?.({ files: [arquivo] })) {
+        await navigator.share({ files: [arquivo], title: nome })
+        compartilhado = true
       }
-      toast('Backup salvo.')
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return
+      // senão, segue para o download abaixo
+    }
+    if (compartilhado) { toast('Backup salvo.'); return }
+    try {
+      const url = URL.createObjectURL(arquivo)
+      const a = document.createElement('a')
+      a.href = url; a.download = nome
+      document.body.appendChild(a); a.click()
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove() }, 1500)
+      toast('Backup salvo.')
+    } catch {
       toast.error('Não consegui salvar o backup.')
     }
   }
@@ -240,6 +250,14 @@ export function SyncCard({ state, commit }: { state: AppState; commit: Commit })
           try { await navigator.clipboard.writeText(code); toast('Código copiado.') }
           catch { toast('Não consegui copiar. Selecione o código e use Ctrl+C.') }
         }}>Copiar meu código</Button>
+        <Button variant="outline" className="min-h-11" onClick={() => {
+          const url = URL.createObjectURL(new Blob([code], { type: 'text/plain;charset=utf-8' }))
+          const a = document.createElement('a')
+          a.href = url
+          a.download = 'te-vejo-quando-codigo.txt'
+          a.click()
+          URL.revokeObjectURL(url)
+        }}>Baixar código (.txt)</Button>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="outro-codigo">Código recebido</Label>
           <Textarea id="outro-codigo" value={incoming} rows={3} placeholder="Cole aqui o código dela" className="font-mono text-xs" onChange={e => setIncoming(e.target.value)} />
