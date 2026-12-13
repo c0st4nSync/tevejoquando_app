@@ -1,12 +1,12 @@
 # Te vejo quando?
 
-Calendário para casais: compromissos com cores, próximos encontros, ideias de encontro, importação de Google Agenda e iCloud, e sincronização entre dois celulares por código. Funciona no computador e no celular.
+Calendário
 
 ![Logo](logo.svg)
 
 ## Identidade
 
-- **Logo:** cartão de calendário com dois círculos que se encontram (duas pessoas, um encontro) e uma estrela de destaque.
+- **Logo:** cartão de calendário com dois círculos que se encontram (duas pessoas) e uma estrela de destaque.
 - **Cores:** Ink `#2B1E3D` · Roxo `#7B3FE4` · Rosa `#D63B7A` · Lilás `#F3EEFB` · Estrela `#FFE27A`.
 - **Tipografia:** Fraunces (títulos, itálico) e Nunito (texto e botões), ambas do Google Fonts (licença livre).
 
