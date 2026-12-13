@@ -39,7 +39,7 @@ const empty = (defaultDate: string, me: 'a' | 'b', type: string): Draft => ({
   id: '', title: '', date: defaultDate, time: '', who: me, type, notes: '', remind: '1440', rsvp: {}, updated: 0,
 })
 export function EventDialog({ open, onOpenChange, state, event, defaultDate, initialType, onSave }: Props) {
-  const [f, setF] = useState<Draft>(empty(defaultDate, state.me, initialType ?? 'Encontro'))
+  const [f, setF] = useState<Draft>(empty(defaultDate, state.me, initialType ?? 'Compromisso'))
   const [err, setErr] = useState<{ title?: string; date?: string }>({})
   const [pickingDate, setPickingDate] = useState(false)
   const [more, setMore] = useState(false)
@@ -48,7 +48,7 @@ export function EventDialog({ open, onOpenChange, state, event, defaultDate, ini
     if (!open) return
     setErr({})
     setMore(!!event)
-    setF(event ? { ...event } : empty(defaultDate, state.me, initialType ?? 'Encontro'))
+    setF(event ? { ...event } : empty(defaultDate, state.me, initialType ?? 'Compromisso'))
   }, [open, event, defaultDate, state.me, initialType])
   const people = (f.who === 'ambos' ? ['a', 'b'] : [f.who]) as Array<'a' | 'b'>
   const who = [
@@ -181,6 +181,7 @@ export function EventDialog({ open, onOpenChange, state, event, defaultDate, ini
                   <SelectContent>{REMIND.map(r => <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
+              {f.type === 'Encontro' && (
               <fieldset className="flex flex-col gap-3 rounded-2xl bg-muted/50 p-3">
                 <legend className="px-1 text-sm font-semibold">Presença</legend>
                 {people.map(p => {
@@ -206,6 +207,7 @@ export function EventDialog({ open, onOpenChange, state, event, defaultDate, ini
                   )
                 })}
               </fieldset>
+              )}
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="ev-notes">Observações</Label>
                 <Textarea id="ev-notes" rows={3} value={f.notes} onChange={e => setF({ ...f, notes: e.target.value })} />

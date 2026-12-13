@@ -1,0 +1,3915 @@
+CALENDÁRIO — CÓDIGO-FONTE EXPORTADO
+Gerado em: 11/12/2026, 22:48:43
+Arquivos: 56
+
+Índice:
+  - app/.oxlintrc.json
+  - app/components.json
+  - app/index.html
+  - app/package.json
+  - app/public/favicon.svg
+  - app/public/icons.svg
+  - app/public/logo.svg
+  - app/public/manifest.webmanifest
+  - app/public/sw.js
+  - app/README.md
+  - app/scripts/export-txt.mjs
+  - app/src/App.tsx
+  - app/src/components/calendario/CalendarGrid.tsx
+  - app/src/components/calendario/EventCard.tsx
+  - app/src/components/calendario/EventDialog.tsx
+  - app/src/components/calendario/guests.ts
+  - app/src/components/calendario/ImportPicker.tsx
+  - app/src/components/calendario/Logo.tsx
+  - app/src/components/calendario/SidePanels.tsx
+  - app/src/components/calendario/Upcoming.tsx
+  - app/src/components/ui/alert-dialog.tsx
+  - app/src/components/ui/avatar.tsx
+  - app/src/components/ui/badge.tsx
+  - app/src/components/ui/button.tsx
+  - app/src/components/ui/calendar.tsx
+  - app/src/components/ui/card.tsx
+  - app/src/components/ui/checkbox.tsx
+  - app/src/components/ui/dialog.tsx
+  - app/src/components/ui/input.tsx
+  - app/src/components/ui/label.tsx
+  - app/src/components/ui/popover.tsx
+  - app/src/components/ui/select.tsx
+  - app/src/components/ui/separator.tsx
+  - app/src/components/ui/sonner.tsx
+  - app/src/components/ui/textarea.tsx
+  - app/src/components/ui/toggle-group.tsx
+  - app/src/components/ui/toggle.tsx
+  - app/src/hooks/useCalendarState.ts
+  - app/src/index.css
+  - app/src/lib/colors.ts
+  - app/src/lib/dates.ts
+  - app/src/lib/ics.ts
+  - app/src/lib/importer.ts
+  - app/src/lib/reminders.ts
+  - app/src/lib/storage.ts
+  - app/src/lib/types.ts
+  - app/src/lib/utils.ts
+  - app/src/main.tsx
+  - app/tsconfig.app.json
+  - app/tsconfig.json
+  - app/tsconfig.node.json
+  - app/vite.config.ts
+  - design.md
+  - iniciar.bat
+  - README.md
+  - server.js
+
+================================================================================
+ARQUIVO: app/.oxlintrc.json
+================================================================================
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+
+================================================================================
+ARQUIVO: app/components.json
+================================================================================
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/index.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "rtl": false,
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "menuColor": "default",
+  "menuAccent": "subtle",
+  "registries": {}
+}
+
+================================================================================
+ARQUIVO: app/index.html
+================================================================================
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calendário de casal: compromissos, ideias de encontro e sincronização entre dois celulares." />
+    <meta name="theme-color" content="#7B3FE4" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-mobile-web-app-capable" content="yes" />
+    <title>Te vejo quando?</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+================================================================================
+ARQUIVO: app/package.json
+================================================================================
+{
+  "name": "app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "export:txt": "node scripts/export-txt.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.90.0",
+    "next-themes": "^0.4.6",
+    "react": "^19.3.1",
+    "react-day-picker": "^10.0.2",
+    "react-dom": "^19.3.1",
+    "shadcn": "^4.24.1",
+    "sonner": "^2.0.8",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}
+
+================================================================================
+ARQUIVO: app/public/favicon.svg
+================================================================================
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="18" fill="#2B1E3D"/><circle cx="26" cy="37" r="13" fill="#7B3FE4"/><circle cx="38" cy="37" r="13" fill="#D63B7A" opacity=".9"/><circle cx="38" cy="37" r="13" fill="none" stroke="#F3EEFB" stroke-width="3"/><path d="M50 10l1.6 3.4L55 15l-3.4 1.6L50 20l-1.6-3.4L45 15l3.4-1.6z" fill="#FFE27A"/></svg>
+
+================================================================================
+ARQUIVO: app/public/icons.svg
+================================================================================
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bluesky-icon" viewBox="0 0 16 17">
+    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
+    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
+  </symbol>
+  <symbol id="discord-icon" viewBox="0 0 20 19">
+    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
+  </symbol>
+  <symbol id="documentation-icon" viewBox="0 0 21 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
+  </symbol>
+  <symbol id="github-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
+  </symbol>
+  <symbol id="social-icon" viewBox="0 0 20 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
+  </symbol>
+  <symbol id="x-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+
+================================================================================
+ARQUIVO: app/public/logo.svg
+================================================================================
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="18" fill="#2B1E3D"/><circle cx="26" cy="37" r="13" fill="#7B3FE4"/><circle cx="38" cy="37" r="13" fill="#D63B7A" opacity=".9"/><circle cx="38" cy="37" r="13" fill="none" stroke="#F3EEFB" stroke-width="3"/><path d="M50 10l1.6 3.4L55 15l-3.4 1.6L50 20l-1.6-3.4L45 15l3.4-1.6z" fill="#FFE27A"/></svg>
+
+================================================================================
+ARQUIVO: app/public/manifest.webmanifest
+================================================================================
+{
+  "name": "Te vejo quando?",
+  "short_name": "Te vejo quando?",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EEFB",
+  "theme_color": "#7B3FE4",
+  "icons": [
+    { "src": "./logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
+
+================================================================================
+ARQUIVO: app/public/sw.js
+================================================================================
+// Service worker: guarda o app para funcionar sem internet.
+// Os dados do casal ficam no localStorage, então nada precisa de rede depois da primeira abertura.
+const CACHE = 'te-vejo-quando-v3';
+// Caminhos relativos ao escopo do service worker (funciona na raiz e em /tevejoquando/).
+const BASE = self.registration.scope;
+const at = p => new URL(p, BASE).toString();
+const SHELL = ['', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'logo.svg'].map(at);
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  // Páginas: tenta a rede (para pegar versões novas) e cai no cache quando offline.
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req)
+        .then(res => {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(at('index.html'), copy));
+          return res;
+        })
+        .catch(() => caches.match(at('index.html')).then(r => r || caches.match(BASE))),
+    );
+    return;
+  }
+
+  // Demais arquivos (JS, CSS, fontes, ícones): cache primeiro, depois rede e guarda a cópia.
+  e.respondWith(
+    caches.match(req).then(cached => cached || fetch(req).then(res => {
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy));
+      }
+      return res;
+    })),
+  );
+});
+
+================================================================================
+ARQUIVO: app/README.md
+================================================================================
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
+
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+================================================================================
+ARQUIVO: app/scripts/export-txt.mjs
+================================================================================
+// Exporta o código-fonte do calendário para um único arquivo .txt,
+// para facilitar o envio (WhatsApp, e-mail, etc.).
+//
+// Uso (dentro da pasta app):  npm run export:txt
+// Saída: ../publicar-github/calendario-codigo.txt (pasta raiz do projeto)
+
+import { readdir, readFile, stat, writeFile, mkdir } from "node:fs/promises";
+import { join, relative, sep, dirname, extname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const appDir = join(here, "..");
+const rootDir = join(appDir, "..");
+const outDir = join(rootDir, "publicar-github");
+const outFile = join(outDir, "calendario-codigo.txt");
+
+// Pastas e arquivos que não entram no export.
+const IGNORED_DIRS = new Set(["node_modules", "dist", ".git", ".claude", "publicar-github", ".github"]);
+const IGNORED_FILES = new Set(["package-lock.json", "skills-lock.json", "calendario-codigo.txt"]);
+
+// Só arquivos de texto.
+const TEXT_EXT = new Set([
+  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".html", ".json",
+  ".svg", ".md", ".webmanifest", ".bat", ".txt",
+]);
+
+async function walk(dir, files = []) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (!IGNORED_DIRS.has(entry.name)) await walk(join(dir, entry.name), files);
+    } else if (entry.isFile()) {
+      if (IGNORED_FILES.has(entry.name)) continue;
+      if (!TEXT_EXT.has(extname(entry.name).toLowerCase())) continue;
+      files.push(join(dir, entry.name));
+    }
+  }
+  return files;
+}
+
+// Arquivos da raiz do projeto (fora de app/) que fazem parte do calendário.
+const rootFiles = ["README.md", "design.md", "server.js", "iniciar.bat"].map((f) => join(rootDir, f));
+
+const files = [...(await walk(join(appDir)))];
+const all = [];
+for (const f of [...files, ...rootFiles]) {
+  try {
+    await stat(f);
+    all.push(f);
+  } catch {
+    // arquivo opcional ausente: ignora
+  }
+}
+
+all.sort((a, b) => {
+  const ra = relative(rootDir, a).split(sep).join("/");
+  const rb = relative(rootDir, b).split(sep).join("/");
+  return ra.localeCompare(rb);
+});
+
+const parts = [];
+parts.push("CALENDÁRIO — CÓDIGO-FONTE EXPORTADO");
+parts.push(`Gerado em: ${new Date().toLocaleString("pt-BR")}`);
+parts.push(`Arquivos: ${all.length}`);
+parts.push("");
+parts.push("Índice:");
+for (const f of all) parts.push(`  - ${relative(rootDir, f).split(sep).join("/")}`);
+parts.push("");
+
+for (const f of all) {
+  const rel = relative(rootDir, f).split(sep).join("/");
+  const content = await readFile(f, "utf8");
+  parts.push("=".repeat(80));
+  parts.push(`ARQUIVO: ${rel}`);
+  parts.push("=".repeat(80));
+  parts.push(content.replace(/\r\n/g, "\n").replace(/\n+$/, ""));
+  parts.push("");
+}
+
+await writeFile(outFile, parts.join("\n"), "utf8");
+console.log(`Exportado: ${outFile} (${all.length} arquivos)`);
+
+================================================================================
+ARQUIVO: app/src/App.tsx
+================================================================================
+import { useCallback, useMemo, useState } from 'react'
+import { CalendarPlus, Download } from 'lucide-react'
+import { Toaster } from '@/components/ui/sonner'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Checkbox } from '@/components/ui/checkbox'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
+import { Wordmark } from '@/components/calendario/Logo'
+import { CalendarGrid, type View } from '@/components/calendario/CalendarGrid'
+import { EventCard } from '@/components/calendario/EventCard'
+import { EventDialog, type Draft } from '@/components/calendario/EventDialog'
+import { ImportPicker } from '@/components/calendario/ImportPicker'
+import { Upcoming } from '@/components/calendario/Upcoming'
+import { BackupCard, IdeasCard, ImportCard, PeopleCard, SyncCard } from '@/components/calendario/SidePanels'
+import { useCalendarState } from '@/hooks/useCalendarState'
+import { addDays, dayDiff, fmtLong, parseYmd, todayStr, ymd } from '@/lib/dates'
+import { eventsOn, live } from '@/lib/storage'
+import { downloadIcs } from '@/lib/reminders'
+import type { Event, IcsItem } from '@/lib/types'
+import type { Picker } from '@/lib/importer'
+import { toast } from 'sonner'
+
+interface PickRequest { items: IcsItem[]; resolve: (s: Set<string> | null) => void }
+
+export default function App() {
+  const { state, commit } = useCalendarState()
+  const [view, setView] = useState<View>('mes')
+  const [selected, setSelected] = useState(todayStr())
+  const [cursor, setCursor] = useState(() => { const d = new Date(); d.setDate(1); return d })
+  const [editing, setEditing] = useState<{ open: boolean; event: Event | null; type?: string }>({ open: false, event: null })
+  const [toDelete, setToDelete] = useState<Event | null>(null)
+  const [pick, setPick] = useState<PickRequest | null>(null)
+  const [, force] = useState(0)
+  const [incluirNos, setIncluirNos] = useState(false)
+
+  const pickItems: Picker = useCallback((items) => new Promise(resolve => setPick({ items, resolve })), [])
+
+  const dayEvents = useMemo(() => eventsOn(state, selected), [state, selected])
+
+  // Muda o mês/semana mantendo a data selecionada coerente.
+  const go = (n: number) => {
+    if (view === 'semana') {
+      const next = addDays(selected, n * 7)
+      setSelected(next)
+      const d = parseYmd(next); d.setDate(1); setCursor(d)
+    } else {
+      const d = new Date(cursor.getFullYear(), cursor.getMonth() + n, 1)
+      setCursor(d)
+      setSelected(ymd(d))
+    }
+  }
+  const selectDay = (s: string) => {
+    setSelected(s)
+    const d = parseYmd(s)
+    if (d.getMonth() !== cursor.getMonth() || d.getFullYear() !== cursor.getFullYear()) {
+      d.setDate(1); setCursor(d)
+    }
+  }
+
+  const meets = live(state.events).filter(e => ['Encontro', 'Passeio', 'Viagem'].includes(e.type))
+  const today = todayStr()
+  const past = meets.filter(e => e.date <= today).sort((a, b) => b.date.localeCompare(a.date))
+  const future = meets.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))
+
+  const openNew = (type?: string) => setEditing({ open: true, event: null, type })
+  const openEdit = (ev: Event) => { setSelected(ev.date); setEditing({ open: true, event: ev }) }
+
+  return (
+    <div className="min-h-dvh bg-[#F3EEFB] text-[#2B1E3D]">
+      <Toaster position="top-center" />
+      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 pt-5 sm:px-8 sm:pt-8">
+        <Wordmark />
+        <Button className="min-h-11 bg-primary text-primary-foreground hover:bg-primary-hover" onClick={() => openNew('Encontro')}>
+          <CalendarPlus data-icon="inline-start" /> Marcar encontro
+        </Button>
+        <Button variant="outline" className="min-h-11" onClick={() => openNew()}>Outro compromisso</Button>
+      </header>
+
+      <main className="mx-auto grid max-w-6xl gap-5 px-4 py-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:py-8">
+        <div className="flex min-w-0 flex-col gap-5">
+          <CalendarGrid
+            state={state}
+            view={view}
+            setView={setView}
+            selected={selected}
+            onSelect={selectDay}
+            cursor={cursor}
+            onShift={go}
+            onToday={() => { const t = todayStr(); setSelected(t); const d = parseYmd(t); d.setDate(1); setCursor(d) }}
+          />
+
+          <section aria-labelledby="day-title" className="rounded-3xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 id="day-title" className="font-display text-2xl font-semibold italic first-letter:uppercase">{fmtLong(selected)}</h2>
+              <Button variant="outline" className="min-h-11" onClick={() => { setEditing({ open: true, event: null }) }}>
+                <CalendarPlus data-icon="inline-start" /> Novo aqui
+              </Button>
+            </div>
+            <div className="flex flex-col gap-3">
+              {dayEvents.length === 0 && <p className="text-muted-foreground">Nada marcado para este dia.</p>}
+              {dayEvents.map(ev => (
+                <EventCard key={ev.id} state={state} ev={ev}
+                  onEdit={() => openEdit(ev)}
+                  onDelete={() => setToDelete(ev)}
+                  onReminder={() => downloadIcs([ev], ev.title)} />
+              ))}
+            </div>
+          </section>
+
+          <Card>
+            <CardHeader><CardTitle className="font-display text-xl italic">Resumo</CardTitle></CardHeader>
+            <CardContent className="flex flex-col gap-1">
+              <p className="text-base">
+                {past.length ? `Último encontro: há ${Math.abs(dayDiff(past[0].date, today))} dia(s)` : 'Nenhum encontro registrado ainda.'}
+              </p>
+              <p className="text-2xl font-extrabold">
+                {future.length
+                  ? `Próximo encontro: ${dayDiff(future[0].date, today) === 0 ? 'hoje!' : 'em ' + dayDiff(future[0].date, today) + ' dia(s)'}`
+                  : 'Nenhum encontro marcado ainda.'}
+              </p>
+              {future[0] && <p className="text-sm text-muted-foreground">{future[0].title}</p>}
+              <p className="text-sm text-muted-foreground">Encontros registrados: {meets.length}</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        <aside className="flex min-w-0 flex-col gap-5">
+          <Upcoming state={state} onOpen={ev => { setSelected(ev.date); const d = parseYmd(ev.date); d.setDate(1); setCursor(d) }} />
+          <label className="flex min-h-11 items-center gap-2 text-sm font-medium">
+            <Checkbox checked={incluirNos} onCheckedChange={v => setIncluirNos(!!v)} aria-label="Incluir os compromissos de Nós" />
+            Incluir os compromissos de Nós
+          </label>
+          <Button variant="outline" className="min-h-11" onClick={() => {
+            // só os seus compromissos; "Nós" só se a caixa estiver marcada (nunca os da outra pessoa)
+            const list = live(state.events).filter(e => e.date >= todayStr() && (e.who === state.me || (incluirNos && e.who === 'ambos')))
+            if (!list.length) return toast('Não há compromissos para frente para enviar.')
+            downloadIcs(list, 'Meus compromissos - ' + state.names[state.me])
+          }}>
+            <Download data-icon="inline-start" /> Enviar meus compromissos para o celular
+          </Button>
+          <IdeasCard state={state} commit={commit} />
+          <ImportCard state={state} commit={commit} pick={pickItems} onChanged={() => force(n => n + 1)} />
+          <PeopleCard state={state} commit={commit} />
+          <BackupCard state={state} commit={commit} />
+          <SyncCard state={state} commit={commit} />
+        </aside>
+      </main>
+
+      <EventDialog
+        open={editing.open}
+        onOpenChange={o => setEditing(s => ({ ...s, open: o }))}
+        state={state}
+        event={editing.event}
+        defaultDate={selected}
+        initialType={editing.type}
+        onSave={(ev: Draft) => {
+          commit(d => {
+            const old = d.events[ev.id]
+            d.events[ev.id] = { ...old, ...ev, updated: Date.now() } as Event
+          })
+          setSelected(ev.date)
+        }}
+      />
+
+      <AlertDialog open={!!toDelete} onOpenChange={o => !o && setToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir compromisso?</AlertDialogTitle>
+            <AlertDialogDescription>{toDelete?.title} será removido do calendário dos dois.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="min-h-11">Cancelar</AlertDialogCancel>
+            <AlertDialogAction className="min-h-11" variant="destructive" onClick={() => {
+              if (!toDelete) return
+              commit(d => { d.events[toDelete.id] = { ...toDelete, deleted: true, updated: Date.now() } })
+              toast('Compromisso excluído.')
+            }}>Excluir</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <ImportPicker
+        items={pick?.items ?? null}
+        state={state}
+        onClose={picked => { pick?.resolve(picked); setPick(null) }}
+      />
+    </div>
+  )
+}
+
+================================================================================
+ARQUIVO: app/src/components/calendario/CalendarGrid.tsx
+================================================================================
+import { useMemo } from 'react'
+import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { addDays, parseYmd, todayStr, weekStart, ymd } from '@/lib/dates'
+import { colorOf, eventsOn } from '@/lib/storage'
+import type { AppState, Event } from '@/lib/types'
+import { textOn } from '@/lib/colors'
+import { cn } from '@/lib/utils'
+
+export type View = 'mes' | 'semana'
+
+interface Props {
+  state: AppState
+  view: View
+  setView: (v: View) => void
+  selected: string
+  onSelect: (date: string) => void
+  cursor: Date
+  onShift: (n: number) => void
+  onToday: () => void
+}
+
+const DOW = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
+
+// Chip com a cor do compromisso e texto que sempre tem contraste suficiente.
+export function EventChip({ ev, compact = false }: { ev: Event; compact?: boolean }) {
+  const bg = colorOf(ev)
+  return (
+    <span
+      className={cn(
+        'flex min-w-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-bold',
+        compact && 'text-[11px]',
+      )}
+      style={{ background: bg, color: textOn(bg) }}
+    >
+      <span className="shrink-0 tabular-nums">{ev.time}</span>
+      <span className="truncate">{ev.title}</span>
+    </span>
+  )
+}
+
+export function CalendarGrid({ state, view, setView, selected, onSelect, cursor, onShift, onToday }: Props) {
+  const today = todayStr()
+  const monthLabel = cursor.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
+
+  const days = useMemo(() => {
+    if (view === 'semana') {
+      const start = weekStart(selected)
+      return Array.from({ length: 7 }, (_, i) => addDays(start, i))
+    }
+    const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1)
+    const offset = first.getDay()
+    return Array.from({ length: 42 }, (_, i) => ymd(new Date(cursor.getFullYear(), cursor.getMonth(), 1 - offset + i)))
+  }, [view, selected, cursor])
+
+  const title =
+    view === 'semana'
+      ? `${parseYmd(days[0]).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })} – ${parseYmd(days[6]).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })}`
+      : monthLabel
+
+  return (
+    <section aria-labelledby="cal-title" className="rounded-3xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <h2 id="cal-title" aria-live="polite" className="font-display mr-auto text-2xl font-semibold first-letter:uppercase italic text-[#2B1E3D] sm:text-3xl">
+          {title}
+        </h2>
+        <ToggleGroup
+          aria-label="Tipo de visão"
+          value={[view]}
+          onValueChange={v => v[0] && setView(v[0] as View)}
+          variant="outline"
+          size="sm"
+        >
+          <ToggleGroupItem value="mes" className="min-h-11 px-4">Mês</ToggleGroupItem>
+          <ToggleGroupItem value="semana" className="min-h-11 px-4">Semana</ToggleGroupItem>
+        </ToggleGroup>
+        <div className="flex items-center gap-1">
+          <Button variant="outline" size="icon-lg" aria-label={view === 'semana' ? 'Semana anterior' : 'Mês anterior'} onClick={() => onShift(-1)}>
+            <ChevronLeft />
+          </Button>
+          <Button variant="outline" className="min-h-11" onClick={onToday}>
+            <CalendarDays data-icon="inline-start" />
+            Hoje
+          </Button>
+          <Button variant="outline" size="icon-lg" aria-label={view === 'semana' ? 'Próxima semana' : 'Próximo mês'} onClick={() => onShift(1)}>
+            <ChevronRight />
+          </Button>
+        </div>
+      </div>
+
+      <div role="group" aria-label={view === 'semana' ? 'Dias da semana' : 'Dias do mês'} className="grid grid-cols-7 gap-1 sm:gap-1.5">
+        {(view === 'mes' ? DOW : days.map(d => parseYmd(d).toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '').slice(0, 3))).map((x, i) => (
+          <div key={i} aria-hidden="true" className="pb-1 text-center text-xs font-extrabold tracking-wide text-muted-foreground">
+            {x}
+          </div>
+        ))}
+        {days.map(s => {
+          const d = parseYmd(s)
+          const evs = eventsOn(state, s)
+          const outside = view === 'mes' && d.getMonth() !== cursor.getMonth()
+          const isSel = s === selected
+          const isToday = s === today
+          const label = `${d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}${
+            evs.length ? `, ${evs.length} compromisso${evs.length > 1 ? 's' : ''}: ${evs.map(e => (e.time ? e.time + ' ' : '') + e.title).join('; ')}` : ', livre'
+          }`
+          return (
+            <button
+              key={s}
+              type="button"
+              aria-label={label}
+              aria-pressed={isSel}
+              onClick={() => onSelect(s)}
+              className={cn(
+                'flex min-h-14 flex-col items-stretch gap-1 rounded-xl p-1 text-left transition-colors sm:min-h-24 sm:p-1.5',
+                'bg-background ring-1 ring-inset ring-border hover:bg-muted',
+                outside && 'bg-muted/40 text-muted-foreground',
+                week(view) && 'sm:min-h-40',
+                isSel && 'ring-2 ring-[#2B1E3D]',
+              )}
+            >
+              <span
+                className={cn(
+                  'flex size-8 items-center justify-center self-start rounded-full text-sm font-extrabold tabular-nums',
+                  isToday && 'bg-[#7B3FE4] text-white',
+                )}
+              >
+                {d.getDate()}
+              </span>
+              {/* Telas pequenas: bolinhas coloridas. Telas maiores: chips com título. */}
+              <span className="flex flex-wrap gap-1 sm:hidden" aria-hidden="true">
+                {evs.slice(0, 4).map(e => (
+                  <span key={e.id} className="size-2.5 rounded-full" style={{ background: colorOf(e) }} />
+                ))}
+              </span>
+              <span className="hidden min-w-0 flex-col gap-1 sm:flex" aria-hidden="true">
+                {evs.slice(0, view === 'semana' ? 8 : 3).map(e => (
+                  <EventChip key={e.id} ev={e} compact />
+                ))}
+                {view === 'mes' && evs.length > 3 && <span className="text-xs font-bold text-muted-foreground">+{evs.length - 3}</span>}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+const week = (v: View) => v === 'semana'
+
+================================================================================
+ARQUIVO: app/src/components/calendario/EventCard.tsx
+================================================================================
+import { Bell, Pencil, Trash2 } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { colorOf, nameOf } from '@/lib/storage'
+import type { AppState, Event, Rsvp } from '@/lib/types'
+import { textOn } from '@/lib/colors'
+import { RSVP_LABEL } from './guests'
+
+interface Props {
+  state: AppState
+  ev: Event
+  onEdit: () => void
+  onDelete: () => void
+  onReminder: () => void
+}
+
+export function EventCard({ state, ev, onEdit, onDelete, onReminder }: Props) {
+  const bg = colorOf(ev)
+  const rsvp = ev.rsvp ?? {}
+  const people: Array<'a' | 'b'> = ev.who === 'ambos' ? ['a', 'b'] : [ev.who]
+  return (
+    <article className="overflow-hidden rounded-2xl ring-1 ring-foreground/10" aria-label={ev.title}>
+      <div className="flex items-center gap-3 px-4 py-3" style={{ background: bg, color: textOn(bg) }}>
+        <span className="text-sm font-extrabold tabular-nums">{ev.time || 'Dia todo'}</span>
+        <h3 className="min-w-0 flex-1 truncate text-base font-extrabold">{ev.title}</h3>
+      </div>
+      <div className="flex flex-col gap-3 bg-card p-4">
+        <p className="text-sm text-muted-foreground">
+          {ev.type} · {nameOf(state, ev.who)}
+        </p>
+        {ev.notes && <p className="whitespace-pre-wrap text-sm">{ev.notes}</p>}
+        {people.length > 0 && (
+          <ul className="flex flex-wrap gap-2" aria-label="Participantes">
+            {people.map(p => {
+              const st = rsvp[p] as Rsvp | undefined
+              return (
+                <li key={p}>
+                  <Badge variant={st === 'sim' ? 'default' : 'outline'}>
+                    {state.names[p]}: {st ? RSVP_LABEL[st] : 'sem resposta'}
+                  </Badge>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" className="min-h-11" onClick={onReminder}>
+            <Bell data-icon="inline-start" />
+            Lembrete
+          </Button>
+          <Button variant="outline" className="min-h-11" onClick={onEdit} aria-label={`Editar ${ev.title}`}>
+            <Pencil data-icon="inline-start" />
+            Editar
+          </Button>
+          <Button variant="ghost" className="min-h-11 text-destructive" onClick={onDelete} aria-label={`Excluir ${ev.title}`}>
+            <Trash2 data-icon="inline-start" />
+            Excluir
+          </Button>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+================================================================================
+ARQUIVO: app/src/components/calendario/EventDialog.tsx
+================================================================================
+import { useEffect, useState } from 'react'
+import { CalendarIcon, Check, ChevronDown } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Calendar } from '@/components/ui/calendar'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { EVENT_COLORS } from '@/lib/colors'
+import { parseYmd, ymd } from '@/lib/dates'
+import { nameOf } from '@/lib/storage'
+import type { AppState, Event, Rsvp, Who } from '@/lib/types'
+import { RSVP_OPTIONS } from './guests'
+import { cn } from '@/lib/utils'
+export const TYPES = ['Encontro', 'Passeio', 'Viagem', 'Aniversário', 'Evento', 'Compromisso', 'Data especial', 'Lembrete', 'Importado']
+const REMIND = [
+  { value: '', label: 'Sem aviso' },
+  { value: '0', label: 'Na hora' },
+  { value: '30', label: '30 minutos antes' },
+  { value: '60', label: '1 hora antes' },
+  { value: '1440', label: '1 dia antes' },
+  { value: '10080', label: '1 semana antes' },
+]
+export type Draft = Omit<Event, 'updated'> & { updated?: number }
+interface Props {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  state: AppState
+  event: Event | null
+  defaultDate: string
+  /** Tipo inicial para um compromisso novo (ex.: "Encontro" ao marcar encontro). */
+  initialType?: string
+  onSave: (ev: Draft) => void
+}
+const empty = (defaultDate: string, me: 'a' | 'b', type: string): Draft => ({
+  id: '', title: '', date: defaultDate, time: '', who: me, type, notes: '', remind: '1440', rsvp: {}, updated: 0,
+})
+export function EventDialog({ open, onOpenChange, state, event, defaultDate, initialType, onSave }: Props) {
+  const [f, setF] = useState<Draft>(empty(defaultDate, state.me, initialType ?? 'Encontro'))
+  const [err, setErr] = useState<{ title?: string; date?: string }>({})
+  const [pickingDate, setPickingDate] = useState(false)
+  const [more, setMore] = useState(false)
+  // Preenche o formulário toda vez que abre. Edição já mostra os detalhes.
+  useEffect(() => {
+    if (!open) return
+    setErr({})
+    setMore(!!event)
+    setF(event ? { ...event } : empty(defaultDate, state.me, initialType ?? 'Encontro'))
+  }, [open, event, defaultDate, state.me, initialType])
+  const people = (f.who === 'ambos' ? ['a', 'b'] : [f.who]) as Array<'a' | 'b'>
+  const who = [
+    { value: 'a', label: state.names.a },
+    { value: 'b', label: state.names.b },
+    { value: 'ambos', label: 'Nós' },
+  ]
+  const isMeet = !event && initialType === 'Encontro'
+  const heading = event ? 'Editar compromisso' : isMeet ? 'Marcar encontro' : 'Novo compromisso'
+  const submitLabel = event ? 'Salvar' : isMeet ? 'Marcar encontro' : 'Salvar compromisso'
+  function submit(e: React.FormEvent) {
+    e.preventDefault()
+    const next: { title?: string; date?: string } = {}
+    if (!f.title.trim()) next.title = 'Informe um título.'
+    if (!f.date) next.date = 'Escolha uma data.'
+    setErr(next)
+    if (next.title || next.date) {
+      // Leva o foco ao primeiro campo com erro.
+      if (next.title) {
+        document.getElementById('ev-title')?.focus()
+      } else {
+        document.getElementById('ev-date')?.focus()
+      }
+      return
+    }
+    onSave({ ...f, title: f.title.trim(), notes: f.notes.trim(), id: f.id || crypto.randomUUID() })
+    onOpenChange(false)
+  }
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-dvh overflow-y-auto sm:max-w-lg max-sm:inset-0 max-sm:h-dvh max-sm:max-w-none max-sm:translate-0 max-sm:rounded-none max-sm:content-start">
+        <DialogHeader>
+          <DialogTitle>{heading}</DialogTitle>
+          <DialogDescription>Básico primeiro. Os detalhes ficam em Mais opções.</DialogDescription>
+        </DialogHeader>
+        <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="ev-title">{isMeet ? 'O que vão fazer?' : 'Título'}</Label>
+            <Input id="ev-title" value={f.title} maxLength={80} autoComplete="off" aria-invalid={!!err.title} aria-describedby={err.title ? 'ev-title-err' : undefined}
+              onChange={e => setF({ ...f, title: e.target.value })} className="min-h-11" />
+            {err.title && <p id="ev-title-err" role="alert" className="text-sm font-bold text-destructive">{err.title}</p>}
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="ev-date">Data</Label>
+              <Popover open={pickingDate} onOpenChange={setPickingDate}>
+                <PopoverTrigger id="ev-date" render={<Button variant="outline" className="min-h-11 justify-start font-semibold" aria-invalid={!!err.date} aria-describedby={err.date ? 'ev-date-err' : undefined} />}>
+                  <CalendarIcon data-icon="inline-start" />
+                  {parseYmd(f.date).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-2">
+                  <Calendar
+                    mode="single"
+                    selected={parseYmd(f.date)}
+                    defaultMonth={parseYmd(f.date)}
+                    onSelect={d => {
+                      if (d) setF({ ...f, date: ymd(d) })
+                      setPickingDate(false)
+                    }}
+                  />
+                </PopoverContent>
+              </Popover>
+              {err.date && <p id="ev-date-err" role="alert" className="text-sm font-bold text-destructive">{err.date}</p>}
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="ev-time">Horário <span className="font-normal text-muted-foreground">(opcional)</span></Label>
+              <Input id="ev-time" type="time" value={f.time} onChange={e => setF({ ...f, time: e.target.value })} className="min-h-11" />
+            </div>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="ev-who">Quem</Label>
+            <Select items={who} value={f.who} onValueChange={v => setF({ ...f, who: v as Who })}>
+              <SelectTrigger id="ev-who" className="min-h-11 w-full"><SelectValue /></SelectTrigger>
+              <SelectContent>{who.map(w => <SelectItem key={w.value} value={w.value}>{w.label}</SelectItem>)}</SelectContent>
+            </Select>
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            className="min-h-11 justify-between font-semibold"
+            aria-expanded={more}
+            aria-controls="ev-more"
+            onClick={() => setMore(m => !m)}
+          >
+            Mais opções
+            <ChevronDown className={cn('transition-transform', more && 'rotate-180')} aria-hidden />
+          </Button>
+          {more && (
+            <div id="ev-more" className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="ev-type">Tipo</Label>
+                <Select items={TYPES.map(t => ({ value: t, label: t }))} value={f.type} onValueChange={v => setF({ ...f, type: String(v) })}>
+                  <SelectTrigger id="ev-type" className="min-h-11 w-full"><SelectValue /></SelectTrigger>
+                  <SelectContent>{TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
+              <fieldset className="flex flex-col gap-2">
+                <legend className="mb-1.5 text-sm font-semibold">Cor no calendário</legend>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                  type="button"
+                  aria-pressed={!f.color}
+                  onClick={() => setF({ ...f, color: undefined })}
+                  className={cn('flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-semibold', !f.color && 'ring-2 ring-foreground')}
+                >
+                  Automática
+                </button>
+                {EVENT_COLORS.map(c => {
+                    const on = !!f.color && f.color.toLowerCase() === c.hex.toLowerCase()
+                    return (
+                      <button
+                        key={c.hex}
+                        type="button"
+                        aria-label={c.name}
+                        aria-pressed={on}
+                        onClick={() => setF({ ...f, color: c.hex })}
+                        className={cn('flex size-11 items-center justify-center rounded-full ring-offset-2 ring-offset-card transition-transform active:scale-95', on && 'ring-2 ring-foreground')}
+                        style={{ background: c.hex }}
+                      >
+                        {on && <Check className="size-5 text-white" aria-hidden />}
+                      </button>
+                    )
+                  })}
+                </div>
+              </fieldset>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="ev-remind">Avisar no celular</Label>
+                <Select items={REMIND} value={f.remind} onValueChange={v => setF({ ...f, remind: String(v) })}>
+                  <SelectTrigger id="ev-remind" className="min-h-11 w-full"><SelectValue /></SelectTrigger>
+                  <SelectContent>{REMIND.map(r => <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
+              <fieldset className="flex flex-col gap-3 rounded-2xl bg-muted/50 p-3">
+                <legend className="px-1 text-sm font-semibold">Presença</legend>
+                {people.map(p => {
+                  const current = f.rsvp?.[p]
+                  return (
+                    <div key={p} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <span className="text-sm font-bold">{nameOf(state, p)}</span>
+                      <ToggleGroup
+                        className="grid w-full grid-cols-3 sm:w-auto sm:grid-flow-col"
+                        aria-label={`Presença de ${nameOf(state, p)}`}
+                        value={current ? [current] : []}
+                        onValueChange={v => {
+                          const next = (v[v.length - 1] as Rsvp | undefined) ?? undefined
+                          setF({ ...f, rsvp: { ...f.rsvp, [p]: next } })
+                        }}
+                        variant="outline"
+                      >
+                        {RSVP_OPTIONS.map(o => (
+                          <ToggleGroupItem key={o.value} value={o.value} className="min-h-11 px-2">{o.label}</ToggleGroupItem>
+                        ))}
+                      </ToggleGroup>
+                    </div>
+                  )
+                })}
+              </fieldset>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="ev-notes">Observações</Label>
+                <Textarea id="ev-notes" rows={3} value={f.notes} onChange={e => setF({ ...f, notes: e.target.value })} />
+              </div>
+            </div>
+          )}
+          <DialogFooter className="flex-row justify-end gap-2 max-sm:rounded-none">
+            <Button type="button" variant="outline" className="min-h-11" onClick={() => onOpenChange(false)}>Cancelar</Button>
+            <Button type="submit" className="min-h-11 bg-primary text-primary-foreground hover:bg-primary-hover">{submitLabel}</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+================================================================================
+ARQUIVO: app/src/components/calendario/guests.ts
+================================================================================
+import type { Rsvp } from '@/lib/types'
+
+export const RSVP_LABEL: Record<Rsvp, string> = { sim: 'vai', talvez: 'talvez', nao: 'não vai' }
+export const RSVP_OPTIONS: Array<{ value: Rsvp; label: string }> = [
+  { value: 'sim', label: 'Vou' },
+  { value: 'talvez', label: 'Talvez' },
+  { value: 'nao', label: 'Não vou' },
+]
+
+================================================================================
+ARQUIVO: app/src/components/calendario/ImportPicker.tsx
+================================================================================
+import { useEffect, useMemo, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Label } from '@/components/ui/label'
+import { parseYmd, todayStr } from '@/lib/dates'
+import type { AppState, IcsItem } from '@/lib/types'
+
+interface Props {
+  items: IcsItem[] | null
+  state: AppState
+  onClose: (picked: Set<string> | null) => void
+}
+
+// Escolha de compromissos a importar. Os que já estão no calendário vêm marcados.
+export function ImportPicker({ items, state, onClose }: Props) {
+  const today = todayStr()
+  const sorted = useMemo(
+    () => [...(items ?? [])].sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time)),
+    [items],
+  )
+  const [picked, setPicked] = useState<Set<string>>(new Set())
+  const [showPast, setShowPast] = useState(false)
+
+  useEffect(() => {
+    if (!items) return
+    setPicked(new Set(items.filter(i => state.events[i.id] && !state.events[i.id].deleted).map(i => i.id)))
+    setShowPast(false)
+  }, [items, state.events])
+
+  const rows = sorted.filter(i => showPast || i.date >= today)
+
+  return (
+    <Dialog open={!!items} onOpenChange={o => !o && onClose(null)}>
+      <DialogContent className="max-h-dvh sm:max-w-lg max-sm:inset-0 max-sm:h-dvh max-sm:max-w-none max-sm:translate-0 max-sm:rounded-none">
+        <DialogHeader>
+          <DialogTitle>Escolha o que importar</DialogTitle>
+          <DialogDescription>{sorted.length} compromisso(s) encontrado(s).</DialogDescription>
+        </DialogHeader>
+        <div className="flex items-center justify-between gap-2">
+          <Label className="min-h-11 gap-2">
+            <Checkbox checked={showPast} onCheckedChange={v => setShowPast(!!v)} />
+            Mostrar compromissos passados
+          </Label>
+          <div className="flex gap-2">
+            <Button variant="outline" className="min-h-11" onClick={() => setPicked(new Set(rows.map(r => r.id)))}>Marcar todos</Button>
+            <Button variant="outline" className="min-h-11" onClick={() => setPicked(new Set())}>Desmarcar</Button>
+          </div>
+        </div>
+        <ul className="max-h-[50dvh] overflow-y-auto divide-y rounded-xl ring-1 ring-foreground/10">
+          {rows.map(it => (
+            <li key={it.id}>
+              <Label className="min-h-14 cursor-pointer gap-3 px-3 py-2">
+                <Checkbox
+                  checked={picked.has(it.id)}
+                  onCheckedChange={v => setPicked(prev => {
+                    const next = new Set(prev)
+                    v ? next.add(it.id) : next.delete(it.id)
+                    return next
+                  })}
+                />
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate font-bold">{it.title}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {parseYmd(it.date).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })} · {it.time || 'dia inteiro'}
+                  </span>
+                </span>
+              </Label>
+            </li>
+          ))}
+        </ul>
+        <DialogFooter className="flex-row justify-end gap-2">
+          <Button variant="outline" className="min-h-11" onClick={() => onClose(null)}>Cancelar</Button>
+          <Button className="min-h-11 bg-[#7B3FE4] text-white hover:bg-[#6A2FD0]" onClick={() => onClose(picked)}>
+            Importar selecionados ({picked.size})
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+================================================================================
+ARQUIVO: app/src/components/calendario/Logo.tsx
+================================================================================
+// Marca do calendário: um cartão de calendário com dois círculos que se encontram.
+export function LogoMark({ className = 'size-10' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="Logo Te vejo quando">
+      <rect x="2" y="2" width="60" height="60" rx="18" fill="#2B1E3D" />
+      <rect x="14" y="12" width="36" height="8" rx="4" fill="#F3EEFB" opacity=".35" />
+      <circle cx="26" cy="37" r="13" fill="#7B3FE4" />
+      <circle cx="38" cy="37" r="13" fill="#D63B7A" style={{ mixBlendMode: 'screen' }} />
+      <circle cx="38" cy="37" r="13" fill="none" stroke="#F3EEFB" strokeWidth="3" />
+      <path d="M50 10l1.6 3.4L55 15l-3.4 1.6L50 20l-1.6-3.4L45 15l3.4-1.6z" fill="#FFE27A" />
+    </svg>
+  )
+}
+
+export function Wordmark() {
+  return (
+    <div className="flex items-center gap-3">
+      <LogoMark className="size-11 shrink-0" />
+      <div className="leading-none">
+        <p className="font-display text-3xl italic font-semibold text-[#2B1E3D]">Te vejo quando?</p>
+        <p className="mt-1 font-body text-xs font-bold tracking-[0.18em] text-[#6E6080] uppercase">Nosso calendário</p>
+      </div>
+    </div>
+  )
+}
+
+================================================================================
+ARQUIVO: app/src/components/calendario/SidePanels.tsx
+================================================================================
+import { useState, type FormEvent } from 'react'
+import { Dice5, Download, Upload, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { live, encode, decode, merge, newIdea } from '@/lib/storage'
+import { applyImport, type Commit, type Picker } from '@/lib/importer'
+import type { AppState, Who } from '@/lib/types'
+import { toast } from 'sonner'
+import { useRef } from 'react'
+import { cn } from '@/lib/utils'
+
+// ----- Ideias de encontro -----
+export function IdeasCard({ state, commit }: { state: AppState; commit: Commit }) {
+  const [text, setText] = useState('')
+  const [drawn, setDrawn] = useState<string | null>(null)
+  const list = live(state.ideas).sort((a, b) => Number(a.done) - Number(b.done) || a.text.localeCompare(b.text))
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  function add(e: FormEvent) {
+    e.preventDefault()
+    const t = text.trim()
+    if (!t) return
+    commit(d => { const i = newIdea(t); d.ideas[i.id] = i })
+    setText('')
+  }
+
+  async function onFile(file: File) {
+    const buf = await file.arrayBuffer()
+    let raw: string
+    try { raw = new TextDecoder('utf-8', { fatal: true }).decode(buf) }
+    catch { raw = new TextDecoder('windows-1252').decode(buf) }
+    const marcador = /^\s*(?:[-*•·]|\d+[.)])\s*/
+    const seen = new Set(list.map(i => i.text.toLowerCase()))
+    const novas: string[] = []
+    raw.replace(/^﻿/, '').split(/\r?\n/).forEach(l => {
+      const t = l.replace(marcador, '').replace(/\s+/g, ' ').trim().slice(0, 120)
+      if (!t || seen.has(t.toLowerCase())) return
+      seen.add(t.toLowerCase())
+      novas.push(t)
+    })
+    novas.sort((a, b) => a.localeCompare(b, 'pt-BR'))
+    commit(d => novas.forEach(t => { const i = newIdea(t); d.ideas[i.id] = i }))
+    toast(novas.length ? `${novas.length} ideia(s) adicionada(s).` : 'Nenhuma ideia nova no arquivo.')
+  }
+
+  return (
+    <Card>
+      <CardHeader><CardTitle className="font-display text-xl italic">Ideias de encontro</CardTitle></CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <form onSubmit={add} className="flex gap-2">
+          <Label htmlFor="idea-txt" className="sr-only">Nova ideia</Label>
+          <Input id="idea-txt" value={text} maxLength={120} placeholder="Ex.: cinema, piquenique, show" className="min-h-11" onChange={e => setText(e.target.value)} />
+          <Button type="submit" className="min-h-11">Adicionar</Button>
+        </form>
+        <div className="flex flex-col gap-2">
+          <Button variant="outline" className="min-h-11 justify-start" onClick={() => fileRef.current?.click()}>
+            <Upload data-icon="inline-start" /> Importar .txt (uma ideia por linha)
+          </Button>
+          <input ref={fileRef} type="file" accept=".txt,text/plain" className="sr-only" tabIndex={-1} aria-label="Arquivo de ideias"
+            onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = '' }} />
+          <Button variant="outline" className="min-h-11 justify-start" onClick={() => {
+            // uma ideia por linha, no mesmo formato que a importação lê
+            const lista = list.map(i => i.text).sort((a, b) => a.localeCompare(b, 'pt-BR'))
+            if (!lista.length) return toast('Não há ideias para exportar.')
+            const url = URL.createObjectURL(new Blob([lista.join('\r\n') + '\r\n'], { type: 'text/plain;charset=utf-8' }))
+            const a = document.createElement('a')
+            a.href = url; a.download = 'ideias de encontros.txt'; a.click()
+            setTimeout(() => URL.revokeObjectURL(url), 1000)
+          }}>
+            <Download data-icon="inline-start" /> Exportar ideias (.txt)
+          </Button>
+        </div>
+        <ul className="flex flex-col gap-1">
+          {list.length === 0 && <li className="text-sm text-muted-foreground">Adicione ideias de encontro aqui.</li>}
+          {list.map(i => (
+            <li key={i.id} className="flex min-h-11 items-center gap-3">
+              <Checkbox
+                checked={i.done}
+                aria-label={`Marcar como feita: ${i.text}`}
+                onCheckedChange={v => commit(d => { d.ideas[i.id] = { ...i, done: !!v, updated: Date.now() } })}
+              />
+              <span className={cn('min-w-0 flex-1 truncate', i.done && 'text-muted-foreground line-through')}>{i.text}</span>
+              <Button variant="ghost" size="icon" aria-label={`Remover ideia: ${i.text}`}
+                onClick={() => commit(d => { d.ideas[i.id] = { ...i, deleted: true, updated: Date.now() } })}>
+                <X />
+              </Button>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-col gap-2">
+          <Button variant="secondary" className="min-h-11" onClick={() => {
+            const pool = list.filter(i => !i.done)
+            setDrawn(pool.length ? pool[Math.floor(Math.random() * pool.length)].text : 'Sem ideias pendentes.')
+          }}>
+            <Dice5 data-icon="inline-start" /> Sortear uma ideia
+          </Button>
+          <p role="status" aria-live="polite" className="text-center text-lg font-bold">{drawn && `Sorteada: ${drawn}`}</p>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+// ----- Pessoas -----
+export function PeopleCard({ state, commit }: { state: AppState; commit: Commit }) {
+  return (
+    <Card>
+      <CardHeader><CardTitle className="font-display text-xl italic">Pessoas</CardTitle></CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        {(['a', 'b'] as const).map(p => (
+          <div key={p} className="flex flex-col gap-1.5">
+            <Label htmlFor={`name-${p}`}>Nome da pessoa {p.toUpperCase()}</Label>
+            <Input id={`name-${p}`} value={state.names[p]} maxLength={30} className="min-h-11"
+              onChange={e => commit(d => { d.names[p] = e.target.value.trim() || (p === 'a' ? 'Pessoa A' : 'Pessoa B') })} />
+          </div>
+        ))}
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="me">Eu sou</Label>
+          <select id="me" value={state.me} className="min-h-11 rounded-lg border bg-background px-3"
+            onChange={e => commit(d => { d.me = e.target.value as 'a' | 'b' })}>
+            <option value="a">{state.names.a}</option>
+            <option value="b">{state.names.b}</option>
+          </select>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+// ----- Importar .ics -----
+export function ImportCard({ state, commit, pick, onChanged }: { state: AppState; commit: Commit; pick: Picker; onChanged: () => void }) {
+  const [who, setWho] = useState<Who>(state.me)
+  const [busy, setBusy] = useState(false)
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  async function run(task: () => Promise<string | null>) {
+    setBusy(true)
+    try {
+      const msg = await task()
+      if (msg === null) toast('Importação cancelada.')
+      else toast(msg)
+      onChanged()
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Não consegui importar.')
+    } finally { setBusy(false) }
+  }
+
+  return (
+    <Card>
+      <CardHeader><CardTitle className="font-display text-xl italic">Importar do Google ou iCloud</CardTitle></CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="imp-who">De quem é este calendário</Label>
+          <select id="imp-who" value={who} className="min-h-11 rounded-lg border bg-background px-3" onChange={e => setWho(e.target.value as Who)}>
+            <option value="a">{state.names.a}</option>
+            <option value="b">{state.names.b}</option>
+            <option value="ambos">Nós</option>
+          </select>
+        </div>
+        <Button variant="outline" className="min-h-11" disabled={busy} onClick={() => fileRef.current?.click()}>
+          <Upload data-icon="inline-start" /> Escolher arquivo .ics
+        </Button>
+        <input ref={fileRef} type="file" accept=".ics,text/calendar" className="sr-only" tabIndex={-1} aria-label="Arquivo .ics"
+          onChange={e => { const f = e.target.files?.[0]; if (f) run(async () => applyImport(await f.text(), who, null, state, commit, pick)); e.target.value = '' }} />
+      </CardContent>
+    </Card>
+  )
+}
+
+// ----- Backup em arquivo -----
+// Salva tudo (eventos e ideias) num .json. No iPhone abre o menu de compartilhar (ex.: Arquivos → iCloud Drive).
+export function BackupCard({ state, commit }: { state: AppState; commit: Commit }) {
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  async function salvar() {
+    const nome = `te-vejo-quando-backup-${new Date().toISOString().slice(0, 10)}.json`
+    const arquivo = new File([JSON.stringify({ events: state.events, ideas: state.ideas, names: state.names, me: state.me, versao: 1 }, null, 2)], nome, { type: 'application/json' })
+    // Tenta o menu de compartilhar (iPhone/Android). Se não estiver disponível ou falhar
+    // (ex.: navegador de computador), cai para o download direto do arquivo.
+    let compartilhado = false
+    try {
+      if (navigator.canShare?.({ files: [arquivo] })) {
+        await navigator.share({ files: [arquivo], title: nome })
+        compartilhado = true
+      }
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return
+      // senão, segue para o download abaixo
+    }
+    if (compartilhado) { toast('Backup salvo.'); return }
+    try {
+      const url = URL.createObjectURL(arquivo)
+      const a = document.createElement('a')
+      a.href = url; a.download = nome
+      document.body.appendChild(a); a.click()
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove() }, 1500)
+      toast('Backup salvo.')
+    } catch {
+      toast.error('Não consegui salvar o backup.')
+    }
+  }
+
+  async function restaurar(file: File) {
+    try {
+      const inc = JSON.parse(await file.text())
+      if (!inc || typeof inc.events !== 'object' || typeof inc.ideas !== 'object') throw new Error('formato')
+      const dry = structuredClone(state)
+      const n = merge(dry.events, inc.events) + merge(dry.ideas, inc.ideas)
+      commit(d => { merge(d.events, inc.events); merge(d.ideas, inc.ideas) })
+      toast(`Backup carregado. ${n} item(ns) atualizado(s).`)
+    } catch {
+      toast.error('Esse arquivo não é um backup do calendário.')
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader><CardTitle className="font-display text-xl italic">Backup</CardTitle></CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <p className="text-sm text-muted-foreground">Salve um arquivo com todos os compromissos e ideias. No iPhone, escolha "Salvar em Arquivos" para guardar no iCloud Drive. Para restaurar, escolha o arquivo salvo.</p>
+        <Button className="min-h-11" onClick={salvar}>Salvar backup</Button>
+        <Button variant="outline" className="min-h-11" onClick={() => fileRef.current?.click()}>
+          <Upload data-icon="inline-start" /> Carregar backup
+        </Button>
+        <input ref={fileRef} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-label="Arquivo de backup"
+          onChange={e => { const f = e.target.files?.[0]; if (f) restaurar(f); e.target.value = '' }} />
+      </CardContent>
+    </Card>
+  )
+}
+
+// ----- Sincronizar por código -----
+export function SyncCard({ state, commit }: { state: AppState; commit: Commit }) {
+  const code = encode({ events: state.events, ideas: state.ideas })
+  const [incoming, setIncoming] = useState('')
+  return (
+    <Card>
+      <CardHeader><CardTitle className="font-display text-xl italic">Sincronizar entre os dois</CardTitle></CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <p className="text-sm text-muted-foreground">Os dados ficam no seu navegador. Copie o seu código e envie para a outra pessoa. Cole o código recebido para mesclar. Vale a edição mais recente de cada item.</p>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="meu-codigo">Meu código</Label>
+          <Textarea id="meu-codigo" readOnly value={code} rows={3} className="font-mono text-xs" />
+        </div>
+        <Button variant="outline" className="min-h-11" onClick={async () => {
+          try { await navigator.clipboard.writeText(code); toast('Código copiado.') }
+          catch { toast('Não consegui copiar. Selecione o código e use Ctrl+C.') }
+        }}>Copiar meu código</Button>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="outro-codigo">Código recebido</Label>
+          <Textarea id="outro-codigo" value={incoming} rows={3} placeholder="Cole aqui o código dela" className="font-mono text-xs" onChange={e => setIncoming(e.target.value)} />
+        </div>
+        <Button className="min-h-11" disabled={!incoming.trim()} onClick={() => {
+          try {
+            const inc = decode(incoming)
+            const dry = structuredClone(state)
+            const n = merge(dry.events, inc.events || {}) + merge(dry.ideas, inc.ideas || {})
+            commit(d => { merge(d.events, inc.events || {}); merge(d.ideas, inc.ideas || {}) })
+            setIncoming('')
+            toast(`Pronto. ${n} item(ns) atualizado(s).`)
+          } catch { toast.error('Código inválido. Confira se copiou tudo.') }
+        }}>Importar e mesclar</Button>
+      </CardContent>
+    </Card>
+  )
+}
+
+================================================================================
+ARQUIVO: app/src/components/calendario/Upcoming.tsx
+================================================================================
+import { CalendarClock } from 'lucide-react'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { parseYmd, todayStr } from '@/lib/dates'
+import { colorOf, live, nameOf } from '@/lib/storage'
+import type { AppState, Event } from '@/lib/types'
+import { textOn } from '@/lib/colors'
+
+interface Props {
+  state: AppState
+  onOpen: (ev: Event) => void
+}
+
+// Cards no estilo "próximos eventos": bloco de data colorido + título + detalhes.
+export function Upcoming({ state, onOpen }: Props) {
+  const today = todayStr()
+  const list = live(state.events)
+    .filter(e => e.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''))
+    .slice(0, 6)
+  return (
+    <Card className="gap-4">
+      <CardHeader>
+        <CardTitle className="font-display text-xl italic">Próximos eventos</CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3">
+        {list.length === 0 && (
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <CalendarClock className="size-4" aria-hidden /> Nada agendado à frente.
+          </p>
+        )}
+        {list.map(ev => {
+          const d = parseYmd(ev.date)
+          const bg = colorOf(ev)
+          return (
+            <button
+              key={ev.id}
+              type="button"
+              onClick={() => onOpen(ev)}
+              className="flex items-stretch gap-3 overflow-hidden rounded-2xl bg-background text-left ring-1 ring-foreground/10 transition-colors hover:bg-muted min-h-20"
+            >
+              <span className="flex w-16 shrink-0 flex-col items-center justify-center py-2" style={{ background: bg, color: textOn(bg) }}>
+                <span className="text-2xl leading-none font-extrabold tabular-nums">{d.getDate()}</span>
+                <span className="mt-1 text-[11px] font-bold tracking-wide uppercase">
+                  {d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}
+                </span>
+              </span>
+              <span className="flex min-w-0 flex-col justify-center gap-0.5 py-2 pr-3">
+                <span className="truncate text-sm font-extrabold">{ev.title}</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  {ev.time ? ev.time + ' · ' : ''}
+                  {nameOf(state, ev.who)}
+                  {ev.notes ? ' · ' + ev.notes.split('\n')[0] : ''}
+                </span>
+              </span>
+            </button>
+          )
+        })}
+      </CardContent>
+    </Card>
+  )
+}
+
+================================================================================
+ARQUIVO: app/src/components/ui/alert-dialog.tsx
+================================================================================
+"use client"
+
+import * as React from "react"
+import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
+import { cn } from "cn"
+
+import { Button } from "@/components/ui/button"
+
+function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
+  return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
+}
+
+function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
+  return (
+    <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
+  )
+}
+
+function AlertDialogPortal({ ...props }: AlertDialogPrimitive.Portal.Props) {
+  return (
+    <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />
+  )
+}
+
+function AlertDialogOverlay({
+  className,
+  ...props
+}: AlertDialogPrimitive.Backdrop.Props) {
+  return (
+    <AlertDialogPrimitive.Backdrop
+      data-slot="alert-dialog-overlay"
+      className={cn(
+        "fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogContent({
+  className,
+  size = "default",
+  ...props
+}: AlertDialogPrimitive.Popup.Props & {
+  size?: "default" | "sm"
+}) {
+  return (
+    <AlertDialogPortal>
+      <AlertDialogOverlay />
+      <AlertDialogPrimitive.Popup
+        data-slot="alert-dialog-content"
+        data-size={size}
+        className={cn(
+          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          className
+        )}
+        {...props}
+      />
+    </AlertDialogPortal>
+  )
+}
+
+function AlertDialogHeader({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-dialog-header"
+      className={cn(
+        "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogFooter({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-dialog-footer"
+      className={cn(
+        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogMedia({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-dialog-media"
+      className={cn(
+        "mb-2 inline-flex size-10 items-center justify-center rounded-md bg-muted sm:group-data-[size=default]/alert-dialog-content:row-span-2 *:[svg:not([class*='size-'])]:size-6",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogTitle({
+  className,
+  ...props
+}: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
+  return (
+    <AlertDialogPrimitive.Title
+      data-slot="alert-dialog-title"
+      className={cn(
+        "font-heading text-base font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
+  return (
+    <AlertDialogPrimitive.Description
+      data-slot="alert-dialog-description"
+      className={cn(
+        "text-sm text-balance text-muted-foreground md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogAction({
+  className,
+  ...props
+}: React.ComponentProps<typeof Button>) {
+  return (
+    <Button
+      data-slot="alert-dialog-action"
+      className={cn(className)}
+      {...props}
+    />
+  )
+}
+
+function AlertDialogCancel({
+  className,
+  variant = "outline",
+  size = "default",
+  ...props
+}: AlertDialogPrimitive.Close.Props &
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  return (
+    <AlertDialogPrimitive.Close
+      data-slot="alert-dialog-cancel"
+      className={cn(className)}
+      render={<Button variant={variant} size={size} />}
+      {...props}
+    />
+  )
+}
+
+export {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogOverlay,
+  AlertDialogPortal,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+}
+
+================================================================================
+ARQUIVO: app/src/components/ui/avatar.tsx
+================================================================================
+import * as React from "react"
+import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
+import { cn } from "cn"
+
+function Avatar({
+  className,
+  size = "default",
+  ...props
+}: AvatarPrimitive.Root.Props & {
+  size?: "default" | "sm" | "lg"
+}) {
+  return (
+    <AvatarPrimitive.Root
+      data-slot="avatar"
+      data-size={size}
+      className={cn(
+        "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
+  return (
+    <AvatarPrimitive.Image
+      data-slot="avatar-image"
+      className={cn(
+        "aspect-square size-full rounded-full object-cover",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AvatarFallback({
+  className,
+  ...props
+}: AvatarPrimitive.Fallback.Props) {
+  return (
+    <AvatarPrimitive.Fallback
+      data-slot="avatar-fallback"
+      className={cn(
+        "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="avatar-badge"
+      className={cn(
+        "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none",
+        "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
+        "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
+        "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="avatar-group"
+      className={cn(
+        "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AvatarGroupCount({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="avatar-group-count"
+      className={cn(
+        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarBadge,
+}
+
+================================================================================
+ARQUIVO: app/src/components/ui/badge.tsx
+================================================================================
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
+
+const badgeVariants = cva(
+  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        secondary:
+          "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
+        destructive:
+          "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
+        outline:
+          "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
+        ghost:
+          "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+function Badge({
+  className,
+  variant = "default",
+  render,
+  ...props
+}: useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
+  return useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        className: cn(badgeVariants({ variant }), className),
+      },
+      props
+    ),
+    render,
+    state: {
+      slot: "badge",
+      variant,
+    },
+  })
+}
+
+export { Badge, badgeVariants }
+
+================================================================================
+ARQUIVO: app/src/components/ui/button.tsx
+================================================================================
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
+
+const buttonVariants = cva(
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        outline:
+          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+        ghost:
+          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+        destructive:
+          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default:
+          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        icon: "size-8",
+        "icon-xs":
+          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm":
+          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
+        "icon-lg": "size-9",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
+
+function Button({
+  className,
+  variant = "default",
+  size = "default",
+  ...props
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  return (
+    <ButtonPrimitive
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
+}
+
+export { Button, buttonVariants }
+
+================================================================================
+ARQUIVO: app/src/components/ui/calendar.tsx
+================================================================================
+import * as React from "react"
+import { cn } from "cn"
+import {
+  DayPicker,
+  getDefaultClassNames,
+  type DayButton,
+  type Locale,
+} from "react-day-picker"
+
+import { Button, buttonVariants } from "@/components/ui/button"
+import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
+
+function Calendar({
+  className,
+  classNames,
+  showOutsideDays = true,
+  captionLayout = "label",
+  buttonVariant = "ghost",
+  locale,
+  formatters,
+  components,
+  ...props
+}: React.ComponentProps<typeof DayPicker> & {
+  buttonVariant?: React.ComponentProps<typeof Button>["variant"]
+}) {
+  const defaultClassNames = getDefaultClassNames()
+
+  return (
+    <DayPicker
+      showOutsideDays={showOutsideDays}
+      className={cn(
+        "group/calendar bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
+        String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
+        className
+      )}
+      captionLayout={captionLayout}
+      locale={locale}
+      formatters={{
+        formatMonthDropdown: (date) =>
+          date.toLocaleString(locale?.code, { month: "short" }),
+        ...formatters,
+      }}
+      classNames={{
+        root: cn("w-fit", defaultClassNames.root),
+        months: cn(
+          "relative flex flex-col gap-4 md:flex-row",
+          defaultClassNames.months
+        ),
+        month: cn("flex w-full flex-col gap-4", defaultClassNames.month),
+        nav: cn(
+          "absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
+          defaultClassNames.nav
+        ),
+        button_previous: cn(
+          buttonVariants({ variant: buttonVariant }),
+          "size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
+          defaultClassNames.button_previous
+        ),
+        button_next: cn(
+          buttonVariants({ variant: buttonVariant }),
+          "size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
+          defaultClassNames.button_next
+        ),
+        month_caption: cn(
+          "flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)",
+          defaultClassNames.month_caption
+        ),
+        dropdowns: cn(
+          "flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium",
+          defaultClassNames.dropdowns
+        ),
+        dropdown_root: cn(
+          "relative rounded-(--cell-radius)",
+          defaultClassNames.dropdown_root
+        ),
+        dropdown: cn(
+          "absolute inset-0 bg-popover opacity-0",
+          defaultClassNames.dropdown
+        ),
+        caption_label: cn(
+          "font-medium select-none",
+          captionLayout === "label"
+            ? "text-sm"
+            : "flex items-center gap-1 rounded-(--cell-radius) text-sm [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
+          defaultClassNames.caption_label
+        ),
+        month_grid: cn("w-full border-collapse", defaultClassNames.month_grid),
+        weekdays: cn("flex", defaultClassNames.weekdays),
+        weekday: cn(
+          "flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none",
+          defaultClassNames.weekday
+        ),
+        week: cn("mt-2 flex w-full", defaultClassNames.week),
+        week_number_header: cn(
+          "w-(--cell-size) select-none",
+          defaultClassNames.week_number_header
+        ),
+        week_number: cn(
+          "text-[0.8rem] text-muted-foreground select-none",
+          defaultClassNames.week_number
+        ),
+        day: cn(
+          "group/day relative aspect-square h-full w-full rounded-(--cell-radius) p-0 text-center select-none [&:last-child[data-selected=true]_button]:rounded-r-(--cell-radius)",
+          props.showWeekNumber
+            ? "[&:nth-child(2)[data-selected=true]_button]:rounded-l-(--cell-radius)"
+            : "[&:first-child[data-selected=true]_button]:rounded-l-(--cell-radius)",
+          defaultClassNames.day
+        ),
+        range_start: cn(
+          "relative isolate z-0 rounded-l-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-muted",
+          defaultClassNames.range_start
+        ),
+        range_middle: cn("rounded-none", defaultClassNames.range_middle),
+        range_end: cn(
+          "relative isolate z-0 rounded-r-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:left-0 after:w-4 after:bg-muted",
+          defaultClassNames.range_end
+        ),
+        today: cn(
+          "rounded-(--cell-radius) bg-muted text-foreground data-[selected=true]:rounded-none",
+          defaultClassNames.today
+        ),
+        outside: cn(
+          "text-muted-foreground aria-selected:text-muted-foreground",
+          defaultClassNames.outside
+        ),
+        disabled: cn(
+          "text-muted-foreground opacity-50",
+          defaultClassNames.disabled
+        ),
+        hidden: cn("invisible", defaultClassNames.hidden),
+        ...classNames,
+      }}
+      components={{
+        Root: ({ className, rootRef, ...props }) => {
+          return (
+            <div
+              data-slot="calendar"
+              ref={rootRef}
+              className={cn(className)}
+              {...props}
+            />
+          )
+        },
+        Chevron: ({ className, orientation, ...props }) => {
+          if (orientation === "left") {
+            return (
+              <ChevronLeftIcon className={cn("size-4", className)} {...props} />
+            )
+          }
+
+          if (orientation === "right") {
+            return (
+              <ChevronRightIcon className={cn("size-4", className)} {...props} />
+            )
+          }
+
+          return (
+            <ChevronDownIcon className={cn("size-4", className)} {...props} />
+          )
+        },
+        DayButton: ({ ...props }) => (
+          <CalendarDayButton locale={locale} {...props} />
+        ),
+        WeekNumber: ({ children, ...props }) => {
+          return (
+            <td {...props}>
+              <div className="flex size-(--cell-size) items-center justify-center text-center">
+                {children}
+              </div>
+            </td>
+          )
+        },
+        ...components,
+      }}
+      {...props}
+    />
+  )
+}
+
+function CalendarDayButton({
+  className,
+  day,
+  modifiers,
+  locale,
+  ...props
+}: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
+  const defaultClassNames = getDefaultClassNames()
+
+  const ref = React.useRef<HTMLButtonElement>(null)
+  React.useEffect(() => {
+    if (modifiers.focused) ref.current?.focus()
+  }, [modifiers.focused])
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      data-day={day.date.toLocaleDateString(locale?.code)}
+      data-selected-single={
+        modifiers.selected &&
+        !modifiers.range_start &&
+        !modifiers.range_end &&
+        !modifiers.range_middle
+      }
+      data-range-start={modifiers.range_start}
+      data-range-end={modifiers.range_end}
+      data-range-middle={modifiers.range_middle}
+      className={cn(
+        "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70",
+        defaultClassNames.day,
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Calendar, CalendarDayButton }
+
+================================================================================
+ARQUIVO: app/src/components/ui/card.tsx
+================================================================================
+import * as React from "react"
+import { cn } from "cn"
+
+function Card({
+  className,
+  size = "default",
+  ...props
+}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+  return (
+    <div
+      data-slot="card"
+      data-size={size}
+      className={cn(
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-header"
+      className={cn(
+        "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-xl px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-title"
+      className={cn(
+        "font-heading text-base leading-snug font-medium group-data-[size=sm]/card:text-sm",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-description"
+      className={cn("text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+function CardAction({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-action"
+      className={cn(
+        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-content"
+      className={cn("px-(--card-spacing)", className)}
+      {...props}
+    />
+  )
+}
+
+function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-footer"
+      className={cn(
+        "flex items-center rounded-b-xl border-t bg-muted/50 p-(--card-spacing)",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export {
+  Card,
+  CardHeader,
+  CardFooter,
+  CardTitle,
+  CardAction,
+  CardDescription,
+  CardContent,
+}
+
+================================================================================
+ARQUIVO: app/src/components/ui/checkbox.tsx
+================================================================================
+"use client"
+
+import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
+import { cn } from "cn"
+import { CheckIcon } from "lucide-react"
+
+function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
+  return (
+    <CheckboxPrimitive.Root
+      data-slot="checkbox"
+      className={cn(
+        "peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input transition-colors outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary",
+        className
+      )}
+      {...props}
+    >
+      <CheckboxPrimitive.Indicator
+        data-slot="checkbox-indicator"
+        className="grid place-content-center text-current transition-none [&>svg]:size-3.5"
+      >
+        <CheckIcon
+        />
+      </CheckboxPrimitive.Indicator>
+    </CheckboxPrimitive.Root>
+  )
+}
+
+export { Checkbox }
+
+================================================================================
+ARQUIVO: app/src/components/ui/dialog.tsx
+================================================================================
+import * as React from "react"
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
+import { cn } from "cn"
+
+import { Button } from "@/components/ui/button"
+import { XIcon } from "lucide-react"
+
+function Dialog({ ...props }: DialogPrimitive.Root.Props) {
+  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+}
+
+function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
+}
+
+function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
+  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
+}
+
+function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
+  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
+}
+
+function DialogOverlay({
+  className,
+  ...props
+}: DialogPrimitive.Backdrop.Props) {
+  return (
+    <DialogPrimitive.Backdrop
+      data-slot="dialog-overlay"
+      className={cn(
+        "fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function DialogContent({
+  className,
+  children,
+  showCloseButton = true,
+  ...props
+}: DialogPrimitive.Popup.Props & {
+  showCloseButton?: boolean
+}) {
+  return (
+    <DialogPortal>
+      <DialogOverlay />
+      <DialogPrimitive.Popup
+        data-slot="dialog-content"
+        className={cn(
+          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          className
+        )}
+        {...props}
+      >
+        {children}
+        {showCloseButton && (
+          <DialogPrimitive.Close
+            data-slot="dialog-close"
+            render={
+              <Button
+                variant="ghost"
+                className="absolute top-2 right-2"
+                size="icon-sm"
+              />
+            }
+          >
+            <XIcon
+            />
+            <span className="sr-only">Close</span>
+          </DialogPrimitive.Close>
+        )}
+      </DialogPrimitive.Popup>
+    </DialogPortal>
+  )
+}
+
+function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="dialog-header"
+      className={cn("flex flex-col gap-2", className)}
+      {...props}
+    />
+  )
+}
+
+function DialogFooter({
+  className,
+  showCloseButton = false,
+  children,
+  ...props
+}: React.ComponentProps<"div"> & {
+  showCloseButton?: boolean
+}) {
+  return (
+    <div
+      data-slot="dialog-footer"
+      className={cn(
+        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end",
+        className
+      )}
+      {...props}
+    >
+      {children}
+      {showCloseButton && (
+        <DialogPrimitive.Close render={<Button variant="outline" />}>
+          Close
+        </DialogPrimitive.Close>
+      )}
+    </div>
+  )
+}
+
+function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
+  return (
+    <DialogPrimitive.Title
+      data-slot="dialog-title"
+      className={cn(
+        "font-heading text-base leading-none font-medium",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function DialogDescription({
+  className,
+  ...props
+}: DialogPrimitive.Description.Props) {
+  return (
+    <DialogPrimitive.Description
+      data-slot="dialog-description"
+      className={cn(
+        "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+}
+
+================================================================================
+ARQUIVO: app/src/components/ui/input.tsx
+================================================================================
+import * as React from "react"
+import { Input as InputPrimitive } from "@base-ui/react/input"
+import { cn } from "cn"
+
+function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+  return (
+    <InputPrimitive
+      type={type}
+      data-slot="input"
+      className={cn(
+        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Input }
+
+================================================================================
+ARQUIVO: app/src/components/ui/label.tsx
+================================================================================
+"use client"
+
+import * as React from "react"
+import { cn } from "cn"
+
+function Label({ className, ...props }: React.ComponentProps<"label">) {
+  return (
+    <label
+      data-slot="label"
+      className={cn(
+        "flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Label }
+
+================================================================================
+ARQUIVO: app/src/components/ui/popover.tsx
+================================================================================
+import * as React from "react"
+import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
+import { cn } from "cn"
+
+function Popover({ ...props }: PopoverPrimitive.Root.Props) {
+  return <PopoverPrimitive.Root data-slot="popover" {...props} />
+}
+
+function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
+  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
+}
+
+function PopoverContent({
+  className,
+  align = "center",
+  alignOffset = 0,
+  side = "bottom",
+  sideOffset = 4,
+  ...props
+}: PopoverPrimitive.Popup.Props &
+  Pick<
+    PopoverPrimitive.Positioner.Props,
+    "align" | "alignOffset" | "side" | "sideOffset"
+  >) {
+  return (
+    <PopoverPrimitive.Portal>
+      <PopoverPrimitive.Positioner
+        align={align}
+        alignOffset={alignOffset}
+        side={side}
+        sideOffset={sideOffset}
+        className="isolate z-50"
+      >
+        <PopoverPrimitive.Popup
+          data-slot="popover-content"
+          className={cn(
+            "z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            className
+          )}
+          {...props}
+        />
+      </PopoverPrimitive.Positioner>
+    </PopoverPrimitive.Portal>
+  )
+}
+
+function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="popover-header"
+      className={cn("flex flex-col gap-0.5 text-sm", className)}
+      {...props}
+    />
+  )
+}
+
+function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
+  return (
+    <PopoverPrimitive.Title
+      data-slot="popover-title"
+      className={cn("font-medium", className)}
+      {...props}
+    />
+  )
+}
+
+function PopoverDescription({
+  className,
+  ...props
+}: PopoverPrimitive.Description.Props) {
+  return (
+    <PopoverPrimitive.Description
+      data-slot="popover-description"
+      className={cn("text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+export {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+}
+
+================================================================================
+ARQUIVO: app/src/components/ui/select.tsx
+================================================================================
+import * as React from "react"
+import { Select as SelectPrimitive } from "@base-ui/react/select"
+import { cn } from "cn"
+import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
+
+const Select = SelectPrimitive.Root
+
+function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
+  return (
+    <SelectPrimitive.Group
+      data-slot="select-group"
+      className={cn("scroll-my-1 p-1", className)}
+      {...props}
+    />
+  )
+}
+
+function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
+  return (
+    <SelectPrimitive.Value
+      data-slot="select-value"
+      className={cn("flex flex-1 text-left", className)}
+      {...props}
+    />
+  )
+}
+
+function SelectTrigger({
+  className,
+  size = "default",
+  children,
+  ...props
+}: SelectPrimitive.Trigger.Props & {
+  size?: "sm" | "default"
+}) {
+  return (
+    <SelectPrimitive.Trigger
+      data-slot="select-trigger"
+      data-size={size}
+      className={cn(
+        "flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        className
+      )}
+      {...props}
+    >
+      {children}
+      <SelectPrimitive.Icon
+        render={
+          <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
+        }
+      />
+    </SelectPrimitive.Trigger>
+  )
+}
+
+function SelectContent({
+  className,
+  children,
+  side = "bottom",
+  sideOffset = 4,
+  align = "center",
+  alignOffset = 0,
+  alignItemWithTrigger = true,
+  ...props
+}: SelectPrimitive.Popup.Props &
+  Pick<
+    SelectPrimitive.Positioner.Props,
+    "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
+  >) {
+  return (
+    <SelectPrimitive.Portal>
+      <SelectPrimitive.Positioner
+        side={side}
+        sideOffset={sideOffset}
+        align={align}
+        alignOffset={alignOffset}
+        alignItemWithTrigger={alignItemWithTrigger}
+        className="isolate z-50"
+      >
+        <SelectPrimitive.Popup
+          data-slot="select-content"
+          data-align-trigger={alignItemWithTrigger}
+          className={cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+          {...props}
+        >
+          <SelectScrollUpButton />
+          <SelectPrimitive.List>{children}</SelectPrimitive.List>
+          <SelectScrollDownButton />
+        </SelectPrimitive.Popup>
+      </SelectPrimitive.Positioner>
+    </SelectPrimitive.Portal>
+  )
+}
+
+function SelectLabel({
+  className,
+  ...props
+}: SelectPrimitive.GroupLabel.Props) {
+  return (
+    <SelectPrimitive.GroupLabel
+      data-slot="select-label"
+      className={cn("px-1.5 py-1 text-xs text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+function SelectItem({
+  className,
+  children,
+  ...props
+}: SelectPrimitive.Item.Props) {
+  return (
+    <SelectPrimitive.Item
+      data-slot="select-item"
+      className={cn(
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        className
+      )}
+      {...props}
+    >
+      <SelectPrimitive.ItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
+        {children}
+      </SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemIndicator
+        render={
+          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
+        }
+      >
+        <CheckIcon className="pointer-events-none" />
+      </SelectPrimitive.ItemIndicator>
+    </SelectPrimitive.Item>
+  )
+}
+
+function SelectSeparator({
+  className,
+  ...props
+}: SelectPrimitive.Separator.Props) {
+  return (
+    <SelectPrimitive.Separator
+      data-slot="select-separator"
+      className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
+      {...props}
+    />
+  )
+}
+
+function SelectScrollUpButton({
+  className,
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>) {
+  return (
+    <SelectPrimitive.ScrollUpArrow
+      data-slot="select-scroll-up-button"
+      className={cn(
+        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
+        className
+      )}
+      {...props}
+    >
+      <ChevronUpIcon
+      />
+    </SelectPrimitive.ScrollUpArrow>
+  )
+}
+
+function SelectScrollDownButton({
+  className,
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>) {
+  return (
+    <SelectPrimitive.ScrollDownArrow
+      data-slot="select-scroll-down-button"
+      className={cn(
+        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
+        className
+      )}
+      {...props}
+    >
+      <ChevronDownIcon
+      />
+    </SelectPrimitive.ScrollDownArrow>
+  )
+}
+
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectScrollDownButton,
+  SelectScrollUpButton,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+}
+
+================================================================================
+ARQUIVO: app/src/components/ui/separator.tsx
+================================================================================
+"use client"
+
+import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
+import { cn } from "cn"
+
+function Separator({
+  className,
+  orientation = "horizontal",
+  ...props
+}: SeparatorPrimitive.Props) {
+  return (
+    <SeparatorPrimitive
+      data-slot="separator"
+      orientation={orientation}
+      className={cn(
+        "shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Separator }
+
+================================================================================
+ARQUIVO: app/src/components/ui/sonner.tsx
+================================================================================
+import { useTheme } from "next-themes"
+import { Toaster as Sonner, type ToasterProps } from "sonner"
+import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+
+const Toaster = ({ ...props }: ToasterProps) => {
+  const { theme = "system" } = useTheme()
+
+  return (
+    <Sonner
+      theme={theme as ToasterProps["theme"]}
+      className="toaster group"
+      icons={{
+        success: (
+          <CircleCheckIcon className="size-4" />
+        ),
+        info: (
+          <InfoIcon className="size-4" />
+        ),
+        warning: (
+          <TriangleAlertIcon className="size-4" />
+        ),
+        error: (
+          <OctagonXIcon className="size-4" />
+        ),
+        loading: (
+          <Loader2Icon className="size-4 animate-spin" />
+        ),
+      }}
+      style={
+        {
+          "--normal-bg": "var(--popover)",
+          "--normal-text": "var(--popover-foreground)",
+          "--normal-border": "var(--border)",
+          "--border-radius": "var(--radius)",
+        } as React.CSSProperties
+      }
+      toastOptions={{
+        classNames: {
+          toast: "cn-toast",
+        },
+      }}
+      {...props}
+    />
+  )
+}
+
+export { Toaster }
+
+================================================================================
+ARQUIVO: app/src/components/ui/textarea.tsx
+================================================================================
+import * as React from "react"
+import { cn } from "cn"
+
+function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+  return (
+    <textarea
+      data-slot="textarea"
+      className={cn(
+        "flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Textarea }
+
+================================================================================
+ARQUIVO: app/src/components/ui/toggle-group.tsx
+================================================================================
+"use client"
+
+import * as React from "react"
+import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
+import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
+import { type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
+
+import { toggleVariants } from "@/components/ui/toggle"
+
+const ToggleGroupContext = React.createContext<
+  VariantProps<typeof toggleVariants> & {
+    spacing?: number
+    orientation?: "horizontal" | "vertical"
+  }
+>({
+  size: "default",
+  variant: "default",
+  spacing: 2,
+  orientation: "horizontal",
+})
+
+function ToggleGroup({
+  className,
+  variant,
+  size,
+  spacing = 2,
+  orientation = "horizontal",
+  children,
+  ...props
+}: ToggleGroupPrimitive.Props &
+  VariantProps<typeof toggleVariants> & {
+    spacing?: number
+    orientation?: "horizontal" | "vertical"
+  }) {
+  return (
+    <ToggleGroupPrimitive
+      data-slot="toggle-group"
+      data-variant={variant}
+      data-size={size}
+      data-spacing={spacing}
+      data-orientation={orientation}
+      style={{ "--gap": spacing } as React.CSSProperties}
+      className={cn(
+        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-vertical:flex-col data-vertical:items-stretch",
+        className
+      )}
+      {...props}
+    >
+      <ToggleGroupContext.Provider
+        value={{ variant, size, spacing, orientation }}
+      >
+        {children}
+      </ToggleGroupContext.Provider>
+    </ToggleGroupPrimitive>
+  )
+}
+
+function ToggleGroupItem({
+  className,
+  children,
+  variant = "default",
+  size = "default",
+  ...props
+}: TogglePrimitive.Props & VariantProps<typeof toggleVariants>) {
+  const context = React.useContext(ToggleGroupContext)
+
+  return (
+    <TogglePrimitive
+      data-slot="toggle-group-item"
+      data-variant={context.variant || variant}
+      data-size={context.size || size}
+      data-spacing={context.spacing}
+      className={cn(
+        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
+        toggleVariants({
+          variant: context.variant || variant,
+          size: context.size || size,
+        }),
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </TogglePrimitive>
+  )
+}
+
+export { ToggleGroup, ToggleGroupItem }
+
+================================================================================
+ARQUIVO: app/src/components/ui/toggle.tsx
+================================================================================
+"use client"
+
+import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
+
+const toggleVariants = cva(
+  "group/toggle inline-flex items-center justify-center gap-1 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted data-[state=on]:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      variant: {
+        default: "bg-transparent",
+        outline: "border border-input bg-transparent hover:bg-muted",
+      },
+      size: {
+        default:
+          "h-8 min-w-8 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        sm: "h-7 min-w-7 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-9 min-w-9 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
+
+function Toggle({
+  className,
+  variant = "default",
+  size = "default",
+  ...props
+}: TogglePrimitive.Props & VariantProps<typeof toggleVariants>) {
+  return (
+    <TogglePrimitive
+      data-slot="toggle"
+      className={cn(toggleVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
+}
+
+export { Toggle, toggleVariants }
+
+================================================================================
+ARQUIVO: app/src/hooks/useCalendarState.ts
+================================================================================
+import { useCallback, useState } from 'react'
+import { loadState, saveState } from '@/lib/storage'
+import type { AppState } from '@/lib/types'
+
+// Estado único do app. Cada mudança é copiada, aplicada e salva no navegador.
+export function useCalendarState() {
+  const [state, setState] = useState<AppState>(() => loadState())
+  const commit = useCallback((change: (draft: AppState) => void) => {
+    setState(prev => {
+      const next = structuredClone(prev)
+      change(next)
+      saveState(next)
+      return next
+    })
+  }, [])
+  return { state, commit }
+}
+
+================================================================================
+ARQUIVO: app/src/index.css
+================================================================================
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Identidade "Te vejo quando?": lilás, roxo e rosa, com Fraunces (títulos) e Nunito (texto). */
+:root {
+  --background: #f3eefb;
+  --foreground: #2b1e3d;
+  --card: #ffffff;
+  --card-foreground: #2b1e3d;
+  --popover: #ffffff;
+  --popover-foreground: #2b1e3d;
+  --primary: #7b3fe4;
+  --primary-foreground: #ffffff;
+  --secondary: #ece5f6;
+  --secondary-foreground: #2b1e3d;
+  --muted: #f1ecf8;
+  --muted-foreground: #5f5270;
+  --accent: #ece5f6;
+  --accent-foreground: #2b1e3d;
+  --destructive: #b42360;
+  --border: #d9cceb;
+  --input: #cdbfe3;
+  --ring: #7b3fe4;
+  --radius: 0.875rem;
+  --chart-1: #7b3fe4;
+  --chart-2: #d63b7a;
+  --chart-3: #1f8a5b;
+  --chart-4: #e0661a;
+  --chart-5: #2563eb;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: #6a2fd0;
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* Foco sempre visível, em qualquer controle */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+================================================================================
+ARQUIVO: app/src/lib/colors.ts
+================================================================================
+// Paleta de cores que o casal pode escolher para cada compromisso.
+export const EVENT_COLORS = [
+  { name: 'Roxo', hex: '#7B3FE4' },
+  { name: 'Rosa', hex: '#D63B7A' },
+  { name: 'Laranja', hex: '#E0661A' },
+  { name: 'Amarelo', hex: '#E8B00E' },
+  { name: 'Verde', hex: '#1F8A5B' },
+  { name: 'Azul', hex: '#2563EB' },
+  { name: 'Ciano', hex: '#0E7C90' },
+  { name: 'Grafite', hex: '#2B2438' },
+]
+
+const lum = (hex: string) => {
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+  const [r, g, b] = c.map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+export const contrast = (a: string, b: string) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+  return (x + 0.05) / (y + 0.05)
+}
+// Texto branco ou escuro, o que tiver mais contraste com o fundo.
+export const textOn = (bg: string) => (contrast(bg, '#FFFFFF') >= contrast(bg, '#1B1424') ? '#FFFFFF' : '#1B1424')
+
+================================================================================
+ARQUIVO: app/src/lib/dates.ts
+================================================================================
+const pad = (n: number) => String(n).padStart(2, '0')
+
+export const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+export const parseYmd = (s: string) => {
+  const [y, m, d] = s.split('-').map(Number)
+  return new Date(y, m - 1, d)
+}
+export const todayStr = () => ymd(new Date())
+export const addDays = (s: string, n: number) => {
+  const d = parseYmd(s)
+  d.setDate(d.getDate() + n)
+  return ymd(d)
+}
+export const weekStart = (s: string) => {
+  const d = parseYmd(s)
+  d.setDate(d.getDate() - d.getDay())
+  return ymd(d)
+}
+export const dayDiff = (a: string, b: string) =>
+  Math.round((parseYmd(a).getTime() - parseYmd(b).getTime()) / 864e5)
+
+export const fmtLong = (s: string) =>
+  parseYmd(s).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
+export const fmtShort = (s: string) =>
+  parseYmd(s).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '')
+export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+
+================================================================================
+ARQUIVO: app/src/lib/ics.ts
+================================================================================
+// Leitor de arquivos .ics (iCalendar). Porte do código original, com tipos.
+import type { IcsItem } from './types'
+
+type DateVal = { wall: number; allDay: boolean; zone: string | null }
+type Prop = { name: string; params: Record<string, string>; value: string }
+type Raw = {
+  ex: DateVal[]
+  start?: DateVal
+  end?: DateVal
+  rid?: DateVal
+  UID?: string
+  SUMMARY?: string
+  DESCRIPTION?: string
+  LOCATION?: string
+  RRULE?: string
+  STATUS?: string
+}
+
+const DAYS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
+const DAY_MS = 864e5
+const p2 = (n: number) => String(n).padStart(2, '0')
+const unescapeText = (v: string) => v.replace(/\\([;,nN])/g, (_, c) => (c === 'n' || c === 'N' ? '\n' : c))
+const key = (ms: number) => {
+  const d = new Date(ms)
+  return `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())}`
+}
+
+function line(raw: string): Prop | null {
+  const m = raw.match(/^([A-Za-z0-9-]+)((?:;[^=;:]+=(?:"[^"]*"|[^;:]*))*):(.*)$/)
+  if (!m) return null
+  const params: Record<string, string> = {}
+  for (const x of m[2].matchAll(/;([^=]+)=("[^"]*"|[^;]*)/g)) params[x[1].toUpperCase()] = x[2].replace(/"/g, '')
+  return { name: m[1].toUpperCase(), params, value: m[3] }
+}
+
+function zoneOffset(instant: number, zone: string) {
+  const f = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
+  const o: Record<string, number> = {}
+  f.formatToParts(new Date(instant)).forEach(x => (o[x.type] = +x.value))
+  return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute) - Math.floor(instant / 6e4) * 6e4
+}
+
+function parseDate(prop: { params: Record<string, string> }, value: string): DateVal | null {
+  const m = value.trim().match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?$/)
+  if (!m) return null
+  const wall = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0))
+  return { wall, allDay: !m[4], zone: m[7] ? 'UTC' : prop.params.TZID || null }
+}
+
+function instant(wall: number, zone: string | null): number {
+  if (!zone) {
+    const d = new Date(wall)
+    return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes()).getTime()
+  }
+  try {
+    const t = wall - zoneOffset(wall, zone)
+    return wall - zoneOffset(t, zone)
+  } catch {
+    return instant(wall, null)
+  }
+}
+
+function occKey(date: DateVal, zone: string | null): string {
+  if (date.allDay || date.zone === zone || !date.zone) return key(date.wall)
+  const t = instant(date.wall, date.zone)
+  if (!zone) {
+    const d = new Date(t)
+    return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`
+  }
+  try {
+    return key(t + zoneOffset(t, zone))
+  } catch {
+    return key(date.wall)
+  }
+}
+
+function expand(start: DateVal, rule: string | undefined, from: number, to: number): number[] | null {
+  if (!rule) return [start.wall]
+  const r = Object.fromEntries(rule.split(';').map(x => x.split('='))) as Record<string, string>
+  if (!['DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY'].includes(r.FREQ) || r.BYSETPOS || r.BYYEARDAY || r.BYWEEKNO) return null
+  const interval = +r.INTERVAL || 1
+  const count = +r.COUNT || Infinity
+  const until = r.UNTIL ? parseDate({ params: {} }, r.UNTIL) : null
+  const untilDay = until ? occKey(until, start.zone) : '9999'
+  const first = new Date(start.wall)
+  const byDay = r.BYDAY ? r.BYDAY.split(',').map(x => ({ n: parseInt(x, 10) || 0, d: DAYS.indexOf(x.slice(-2)) })) : null
+  const byMonthDay = r.BYMONTHDAY ? r.BYMONTHDAY.split(',').map(Number) : null
+  const byMonth = r.BYMONTH ? r.BYMONTH.split(',').map(Number) : null
+  const wkst = Math.max(0, DAYS.indexOf(r.WKST || 'MO'))
+  const weekStart = (ms: number) => Math.floor(ms / DAY_MS) - ((new Date(ms).getUTCDay() - wkst + 7) % 7)
+  const out: number[] = []
+  let n = 0
+  for (let ms = start.wall, i = 0; ms <= to && n < count && i < 40000; ms += DAY_MS, i++) {
+    if (key(ms) > untilDay) break
+    const d = new Date(ms), mon = d.getUTCMonth() + 1, dom = d.getUTCDate(), wd = d.getUTCDay()
+    const years = d.getUTCFullYear() - first.getUTCFullYear()
+    const months = years * 12 + d.getUTCMonth() - first.getUTCMonth()
+    const len = new Date(Date.UTC(d.getUTCFullYear(), mon, 0)).getUTCDate()
+    const dayOk = () => (byDay ?? []).some(b => b.d === wd && (b.n === 0 || (b.n > 0 ? Math.ceil(dom / 7) === b.n : Math.ceil((len - dom + 1) / 7) === -b.n)))
+    const mdOk = () => (byMonthDay ?? []).some(x => (x > 0 ? x === dom : len + x + 1 === dom))
+    let ok: boolean
+    if (r.FREQ === 'DAILY') ok = i % interval === 0 && (!byDay || dayOk()) && (!byMonthDay || mdOk())
+    else if (r.FREQ === 'WEEKLY') ok = ((weekStart(ms) - weekStart(start.wall)) / 7) % interval === 0 && (byDay ? dayOk() : wd === first.getUTCDay())
+    else {
+      ok = r.FREQ === 'MONTHLY' ? months % interval === 0 : years % interval === 0 && (!!byMonth || mon === first.getUTCMonth() + 1)
+      if (ok && byDay) ok = dayOk() && (!byMonthDay || mdOk())
+      else if (ok) ok = byMonthDay ? mdOk() : dom === first.getUTCDate()
+    }
+    if (ok && byMonth) ok = byMonth.includes(mon)
+    if (!ok && i > 0) continue // o DTSTART sempre conta como a primeira ocorrência
+    n++
+    if (ms >= from) out.push(ms)
+  }
+  return out
+}
+
+export function parseIcs(text: string, from: number, to: number): { items: IcsItem[]; unsupported: number } {
+  if (!/BEGIN:VCALENDAR/i.test(text)) throw new Error('Isso não parece um calendário .ics.')
+  const events: Raw[] = []
+  const stack: string[] = []
+  let ev: Raw | null = null
+  for (const rawLine of text.replace(/\r?\n[ \t]/g, '').split(/\r?\n/)) {
+    const l = line(rawLine)
+    if (!l) continue
+    if (l.name === 'BEGIN') {
+      stack.push(l.value.toUpperCase())
+      if (l.value.toUpperCase() === 'VEVENT') ev = { ex: [] }
+      continue
+    }
+    if (l.name === 'END') {
+      stack.pop()
+      if (l.value.toUpperCase() === 'VEVENT' && ev) { events.push(ev); ev = null }
+      continue
+    }
+    if (!ev || stack[stack.length - 1] !== 'VEVENT') continue
+    if (l.name === 'EXDATE') l.value.split(',').forEach(v => { const d = parseDate(l, v); if (d) ev!.ex.push(d) })
+    else if (l.name === 'DTSTART') ev.start = parseDate(l, l.value) ?? undefined
+    else if (l.name === 'DTEND') ev.end = parseDate(l, l.value) ?? undefined
+    else if (l.name === 'RECURRENCE-ID') ev.rid = parseDate(l, l.value) ?? undefined
+    else if (['UID', 'SUMMARY', 'DESCRIPTION', 'LOCATION', 'RRULE', 'STATUS'].includes(l.name)) {
+      (ev as unknown as Record<string, string>)[l.name] = l.value
+    }
+  }
+
+  const uidOf = (e: Raw) => e.UID || `${e.SUMMARY}-${e.start?.wall}`
+  const zones: Record<string, string | null> = {}
+  const replaced = new Set<string>()
+  events.forEach(e => { if (e.start && !e.rid) zones[uidOf(e)] = e.start.zone })
+  events.forEach(e => { if (e.start && e.rid) replaced.add(uidOf(e) + '|' + occKey(e.rid, zones[uidOf(e)] ?? e.rid.zone)) })
+
+  const items = new Map<string, IcsItem>()
+  let unsupported = 0
+  for (const e of events) {
+    if (!e.start || e.STATUS === 'CANCELLED') continue
+    const uid = uidOf(e), s = e.start
+    const ex = new Set(e.ex.map(d => occKey(d, s.zone)))
+    let walls: number[] | null = e.rid ? [s.wall] : expand(s, e.RRULE, from - 31 * DAY_MS, to)
+    if (!walls) { unsupported++; walls = [s.wall] }
+    const days = s.allDay && e.end ? Math.min(31, Math.max(1, Math.round((e.end.wall - s.wall) / DAY_MS))) : 1
+    for (const wall of walls) {
+      const occ = e.rid ? occKey(e.rid, zones[uid] ?? e.rid.zone) : key(wall)
+      if (!e.rid && (ex.has(occ) || replaced.has(uid + '|' + occ))) continue
+      for (let i = 0; i < days; i++) {
+        let date: string, time = '', ms: number
+        if (s.allDay) { ms = wall + i * DAY_MS; date = key(ms) }
+        else {
+          const d = new Date(instant(wall, s.zone))
+          date = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`
+          time = `${p2(d.getHours())}:${p2(d.getMinutes())}`
+          ms = d.getTime()
+        }
+        if (ms < from || ms > to) continue
+        const notes = [e.LOCATION && 'Local: ' + unescapeText(e.LOCATION), e.DESCRIPTION && unescapeText(e.DESCRIPTION)]
+          .filter(Boolean).join('\n').slice(0, 500)
+        const id = `ics:${uid}:${occ}${i ? ':' + i : ''}`
+        items.set(id, { id, date, time, title: unescapeText(e.SUMMARY || '(sem título)').slice(0, 120), notes })
+      }
+    }
+  }
+  return { items: [...items.values()], unsupported }
+}
+
+================================================================================
+ARQUIVO: app/src/lib/importer.ts
+================================================================================
+import { parseIcs } from './ics'
+import { ymd } from './dates'
+import type { AppState, IcsItem, Who } from './types'
+
+export type Commit = (change: (draft: AppState) => void) => void
+// Abre a lista de compromissos para a pessoa escolher. Devolve os ids marcados, ou null se cancelar.
+export type Picker = (items: IcsItem[], state: AppState) => Promise<Set<string> | null>
+
+const DAY = 864e5
+export const importWindow = () => {
+  const y = new Date().getFullYear()
+  return { from: Date.UTC(y - 1, 0, 1), to: Date.UTC(y + 2, 11, 31) }
+}
+const srcOf = (it: IcsItem) => JSON.stringify([it.date, it.time, it.title, it.notes])
+
+// Mantém edições e exclusões feitas no app; só atualiza o que mudou na origem.
+export async function applyImport(
+  text: string, who: Who, source: string | null, state: AppState, commit: Commit, pick: Picker,
+): Promise<string | null> {
+  const { from, to } = importWindow()
+  const { items, unsupported } = parseIcs(text, from, to)
+  const picked = items.length ? await pick(items, state) : new Set<string>()
+  if (!picked) return null
+  const now = Date.now(), seen = new Set(items.map(i => i.id))
+  let changed = 0, removed = 0
+  commit(draft => {
+    for (const it of items) {
+      if (!picked.has(it.id)) continue
+      const old = draft.events[it.id]
+      draft.events[it.id] = {
+        ...it, src: srcOf(it), source,
+        who: old ? old.who : who,
+        type: old ? old.type : 'Importado',
+        remind: old ? old.remind : '1440',
+        updated: now,
+      }
+      changed++
+    }
+    if (source) {
+      const oldest = ymd(new Date(from + 2 * DAY))
+      for (const ev of Object.values(draft.events)) {
+        if (ev.source === source && !ev.deleted && !seen.has(ev.id) && ev.date >= oldest) {
+          draft.events[ev.id] = { ...ev, deleted: true, gone: true, updated: now }
+          removed++
+        }
+      }
+    }
+  })
+  return `${items.length} compromisso(s) lidos, ${changed} novo(s) ou atualizado(s)` +
+    (removed ? `, ${removed} removido(s)` : '') +
+    (unsupported ? `. ${unsupported} repetição(ões) complexa(s) entraram só na primeira data` : '') + '.'
+}
+
+================================================================================
+ARQUIVO: app/src/lib/reminders.ts
+================================================================================
+// Gera arquivos .ics com os compromissos para a agenda do celular.
+import type { Event } from './types'
+import { ymd, parseYmd } from './dates'
+
+function icsFold(line: string) {
+  let out = '', size = 0
+  for (const ch of line) {
+    const n = new TextEncoder().encode(ch).length
+    if (size + n > 74) { out += '\r\n '; size = 1 }
+    out += ch
+    size += n
+  }
+  return out
+}
+
+export function buildIcs(events: Event[]) {
+  const esc = (s: string) => String(s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1')
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Te vejo quando//PT-BR', 'CALSCALE:GREGORIAN']
+  events.forEach(ev => {
+    const day = ev.date.replace(/-/g, '')
+    lines.push('BEGIN:VEVENT', 'UID:' + ev.id + '@entrenos', 'DTSTAMP:' + stamp, 'SUMMARY:' + esc(ev.title))
+    if (ev.time) lines.push('DTSTART:' + day + 'T' + ev.time.replace(':', '') + '00', 'DURATION:PT1H')
+    else {
+      const next = parseYmd(ev.date)
+      next.setDate(next.getDate() + 1)
+      lines.push('DTSTART;VALUE=DATE:' + day, 'DTEND;VALUE=DATE:' + ymd(next).replace(/-/g, ''))
+    }
+    if (ev.notes) lines.push('DESCRIPTION:' + esc(ev.notes))
+    const remind = ev.remind ?? '1440'
+    if (remind !== '') {
+      // sem horário, o aviso toca às 9h
+      const min = ev.time ? -Number(remind) : 540 - (Number(remind) >= 1440 ? Number(remind) : 0)
+      lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(ev.title), 'TRIGGER:' + (min < 0 ? '-' : '') + 'PT' + Math.abs(min) + 'M', 'END:VALARM')
+    }
+    lines.push('END:VEVENT')
+  })
+  lines.push('END:VCALENDAR')
+  return lines.map(icsFold).join('\r\n') + '\r\n'
+}
+
+export function downloadIcs(events: Event[], name: string) {
+  const a = document.createElement('a')
+  const url = URL.createObjectURL(new Blob([buildIcs(events)], { type: 'text/calendar;charset=utf-8' }))
+  a.href = url
+  a.download = (name.replace(/[\\/:*?"<>|]/g, '').trim() || 'lembrete') + '.ics'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+================================================================================
+ARQUIVO: app/src/lib/storage.ts
+================================================================================
+import type { AppState, Event, Idea, Who } from './types'
+import { ymd } from './dates'
+
+// Mesmas chaves do calendário antigo: os dados já salvos continuam valendo.
+export const KEY = 'calendario-casal-v1'
+
+export const emptyState = (): AppState => ({
+  me: 'a',
+  names: { a: 'Pessoa A', b: 'Pessoa B' },
+  events: {},
+  ideas: {},
+})
+
+export function loadState(): AppState {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) ?? 'null')
+    if (s && s.events && s.ideas) {
+      for (const e of Object.values<Event>(s.events)) if (e.type === 'Jantar') e.type = 'Encontro'
+      return s as AppState
+    }
+  } catch { /* dados corrompidos: começa vazio */ }
+  return emptyState()
+}
+export const saveState = (s: AppState) => localStorage.setItem(KEY, JSON.stringify(s))
+
+export const live = <T extends { deleted?: boolean }>(o: Record<string, T>) =>
+  Object.values(o).filter(x => !x.deleted)
+
+export const nameOf = (s: AppState, w: Who) => (w === 'ambos' ? 'Nós' : s.names[w])
+
+export const eventsOn = (s: AppState, date: string) =>
+  live(s.events)
+    .filter(e => e.date === date)
+    .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'))
+
+// Cor efetiva: a escolhida pelo casal ou a padrão de quem participa.
+export const DEFAULT_COLOR: Record<Who, string> = { a: '#7B3FE4', b: '#D63B7A', ambos: '#2B2438' }
+export const colorOf = (e: Event) => e.color || DEFAULT_COLOR[e.who]
+
+// ----- Sincronização por código -----
+export function encode(obj: unknown) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj))
+  let s = ''
+  bytes.forEach(b => (s += String.fromCharCode(b)))
+  return btoa(s)
+}
+export function decode(str: string) {
+  const s = atob(str.trim())
+  const bytes = Uint8Array.from(s, c => c.charCodeAt(0))
+  return JSON.parse(new TextDecoder().decode(bytes))
+}
+// Vale a edição mais recente de cada item.
+export function merge<T extends { updated?: number }>(target: Record<string, T>, incoming: Record<string, T>) {
+  let n = 0
+  for (const k in incoming) {
+    const i = incoming[k], t = target[k]
+    if (!t || (i.updated || 0) > (t.updated || 0)) { target[k] = i; n++ }
+  }
+  return n
+}
+
+// ----- Ideias -----
+export const newIdea = (text: string): Idea => ({ id: crypto.randomUUID(), text, done: false, updated: Date.now() })
+
+export const dateKey = () => ymd(new Date())
+
+================================================================================
+ARQUIVO: app/src/lib/types.ts
+================================================================================
+export type Who = 'a' | 'b' | 'ambos'
+export type Rsvp = 'sim' | 'talvez' | 'nao'
+
+export interface Event {
+  id: string
+  title: string
+  date: string // AAAA-MM-DD
+  time: string // HH:MM ou ''
+  who: Who
+  type: string
+  notes: string
+  remind: string // minutos antes, '' = sem aviso
+  color?: string // cor escolhida pelo casal; ausente = cor padrão de quem
+  rsvp?: Partial<Record<'a' | 'b', Rsvp>>
+  updated: number
+  deleted?: boolean
+  src?: string
+  source?: string | null
+  gone?: boolean
+}
+
+export interface Idea {
+  id: string
+  text: string
+  done: boolean
+  updated: number
+  deleted?: boolean
+}
+
+export interface AppState {
+  me: 'a' | 'b'
+  names: { a: string; b: string }
+  events: Record<string, Event>
+  ideas: Record<string, Idea>
+}
+
+export interface IcsItem {
+  id: string
+  date: string
+  time: string
+  title: string
+  notes: string
+}
+
+================================================================================
+ARQUIVO: app/src/lib/utils.ts
+================================================================================
+export { cn } from "cn"
+
+================================================================================
+ARQUIVO: app/src/main.tsx
+================================================================================
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import '@fontsource-variable/fraunces'
+import '@fontsource-variable/fraunces/opsz-italic.css'
+import '@fontsource-variable/nunito'
+import './index.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+// Modo offline: o app inteiro fica guardado no celular depois da primeira abertura.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`) })
+}
+
+================================================================================
+ARQUIVO: app/tsconfig.app.json
+================================================================================
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "paths": { "@/*": ["./src/*"] },
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}
+
+================================================================================
+ARQUIVO: app/tsconfig.json
+================================================================================
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+
+================================================================================
+ARQUIVO: app/tsconfig.node.json
+================================================================================
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["vite.config.ts"]
+}
+
+================================================================================
+ARQUIVO: app/vite.config.ts
+================================================================================
+import path from 'node:path'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vite'
+
+// No GitHub Pages o site fica em /<nome-do-repositorio>/; no computador continua em /.
+const repo = process.env.GITHUB_REPOSITORY?.split('/')[1]
+export default defineConfig({
+  base: process.env.GITHUB_ACTIONS && repo ? `/${repo}/` : '/',
+  plugins: [react(), tailwindcss()],
+  resolve: { alias: { '@': path.resolve(__dirname, './src') } },
+  server: {
+    proxy: { '/ical': { target: 'http://127.0.0.1:8321', headers: { 'X-Calendario': '1' } } },
+  },
+})
+
+================================================================================
+ARQUIVO: design.md
+================================================================================
+# Apple Store Online
+
+## Mission
+Create implementation-ready, token-driven UI guidance for Apple Store Online that is optimized for consistency, accessibility, and fast delivery across e-commerce storefront.
+
+## Brand
+- Product/brand: Apple Store Online
+- URL: https://www.apple.com/br/store?afid=p240%7Cgo~cmp-21356792355~adg-167133564910~ad-829828143079_kwd-10778630~dev-c~ext-~prd-~mca-~nt-search&cid=aos-br-kwgo-txt-brand-brand-brand-preorderproled-102826-
+- Audience: online shoppers and consumers
+- Product surface: e-commerce storefront
+
+## Style Foundations
+- Visual style: clean, functional, implementation-oriented
+- Main font style: `font.family.primary=SF Pro Text`, `font.family.stack=SF Pro Text, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif`, `font.size.base=17px`, `font.weight.base=400`, `font.lineHeight.base=25px`
+- Typography scale: `font.size.xs=0px`, `font.size.sm=12px`, `font.size.md=14px`, `font.size.lg=14.04px`, `font.size.xl=17px`, `font.size.2xl=18px`, `font.size.3xl=19.89px`, `font.size.4xl=24px`
+- Color palette: `color.surface.base=#000000`, `color.text.secondary=#1d1d1f`, `color.text.tertiary=#424245`, `color.text.inverse=#810831`, `color.surface.muted=#d2d2d7`, `color.surface.raised=#f5f5f7`
+- Spacing scale: `space.1=2px`, `space.2=5.62px`, `space.3=7px`, `space.4=8px`, `space.5=9px`, `space.6=10px`, `space.7=15px`, `space.8=17px`
+- Radius/shadow/motion tokens: `radius.xs=36px`, `radius.sm=980px` | `motion.duration.instant=150ms`, `motion.duration.fast=300ms`, `motion.duration.normal=320ms`, `motion.duration.slow=500ms`
+
+## Accessibility
+- Target: WCAG 2.2 AA
+- Keyboard-first interactions required.
+- Focus-visible rules required.
+- Contrast constraints required.
+
+## Writing Tone
+Concise, confident, implementation-focused.
+
+## Rules: Do
+- Use semantic tokens, not raw hex values, in component guidance.
+- Every component must define states for default, hover, focus-visible, active, disabled, loading, and error.
+- Component behavior should specify responsive and edge-case handling.
+- Interactive components must document keyboard, pointer, and touch behavior.
+- Accessibility acceptance criteria must be testable in implementation.
+
+## Rules: Don't
+- Do not allow low-contrast text or hidden focus indicators.
+- Do not introduce one-off spacing or typography exceptions.
+- Do not use ambiguous labels or non-descriptive actions.
+- Do not ship component guidance without explicit state rules.
+
+## Guideline Authoring Workflow
+1. Restate design intent in one sentence.
+2. Define foundations and semantic tokens.
+3. Define component anatomy, variants, interactions, and state behavior.
+4. Add accessibility acceptance criteria with pass/fail checks.
+5. Add anti-patterns, migration notes, and edge-case handling.
+6. End with a QA checklist.
+
+## Required Output Structure
+- Context and goals.
+- Design tokens and foundations.
+- Component-level rules (anatomy, variants, states, responsive behavior).
+- Accessibility requirements and testable acceptance criteria.
+- Content and tone standards with examples.
+- Anti-patterns and prohibited implementations.
+- QA checklist.
+
+## Component Rule Expectations
+- Include keyboard, pointer, and touch behavior.
+- Include spacing and typography token requirements.
+- Include long-content, overflow, and empty-state handling.
+- Include known page component density: cards (521), links (295), buttons (74), lists (66), navigation (5), inputs (2).
+
+
+## Quality Gates
+- Every non-negotiable rule must use "must".
+- Every recommendation should use "should".
+- Every accessibility rule must be testable in implementation.
+- Teams should prefer system consistency over local visual exceptions.
+
+================================================================================
+ARQUIVO: iniciar.bat
+================================================================================
+@echo off
+cd /d "%~dp0"
+if not exist "app\dist\index.html" (
+  echo Primeira vez: instalando e gerando o site...
+  pushd app
+  call npm install
+  call npm run build
+  popd
+)
+start "" http://localhost:8321
+node server.js
+pause
+
+================================================================================
+ARQUIVO: README.md
+================================================================================
+# Te vejo quando?
+
+Calendário para casais: compromissos com cores, próximos encontros, ideias de encontro, importação de Google Agenda e iCloud, e sincronização entre dois celulares por código. Funciona no computador e no celular.
+
+![Logo](logo.svg)
+
+## Identidade
+
+- **Logo:** cartão de calendário com dois círculos que se encontram (duas pessoas, um encontro) e uma estrela de destaque.
+- **Cores:** Ink `#2B1E3D` · Roxo `#7B3FE4` · Rosa `#D63B7A` · Lilás `#F3EEFB` · Estrela `#FFE27A`.
+- **Tipografia:** Fraunces (títulos, itálico) e Nunito (texto e botões), ambas do Google Fonts (licença livre).
+
+## Como rodar
+
+Windows: dê dois cliques em `iniciar.bat`. Na primeira vez ele instala as dependências e gera o site. Depois abre `http://localhost:8321`.
+
+Manualmente:
+
+```powershell
+cd app
+npm install
+npm run build
+cd ..
+node server.js
+```
+
+Para desenvolver com recarga automática: `cd app` e `npm run dev`. O `/ical` é encaminhado para o servidor local.
+
+## Dados
+
+Os dados ficam no navegador de cada pessoa (localStorage). Para sincronizar, copie o código de um celular e cole no outro, em "Sincronizar entre os dois". A importação por link precisa do `server.js`, porque o navegador não consegue buscar o .ics sozinho.
+
+## Estrutura
+
+- `app/`: código React + TypeScript + Tailwind + shadcn/ui.
+- `server.js`: serve o build e busca links .ics.
+- `tevejoquando.html`: versão anterior em HTML puro, mantida como referência.
+
+================================================================================
+ARQUIVO: server.js
+================================================================================
+// Servidor local: entrega o calendário e busca links .ics (o navegador não consegue sozinho).
+// Uso: node server.js  ->  http://localhost:8321
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+const PORT = 8321;
+const DIST = path.join(__dirname, 'app', 'dist'); // build do React: npm run build dentro de app/
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+const MAX = 5 * 1024 * 1024;
+const allowed = u => u.protocol === 'https:' && !u.port &&
+  (u.hostname === 'calendar.google.com' || u.hostname.endsWith('.icloud.com'));
+
+async function download(link) {
+  let url = new URL(link);
+  for (let i = 0; i < 5; i++) {
+    if (!allowed(url)) throw new Error('Só aceito links do Google Agenda ou do iCloud.');
+    const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(20000) });
+    if (res.status >= 300 && res.status < 400) { url = new URL(res.headers.get('location'), url); continue; }
+    if (!res.ok) throw new Error(`O servidor do calendário respondeu ${res.status}. Confira o link.`);
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of res.body) {
+      size += chunk.length;
+      if (size > MAX) throw new Error('Calendário maior que 5 MB.');
+      chunks.push(chunk);
+    }
+    return Buffer.concat(chunks);
+  }
+  throw new Error('Redirecionamentos demais.');
+}
+
+http.createServer(async (req, res) => {
+  const send = (status, type, body) => {
+    res.writeHead(status, { 'Content-Type': type + '; charset=utf-8', 'X-Calendario': '1', 'Cache-Control': 'no-store' });
+    res.end(body);
+  };
+  // impede que outros sites usem este servidor
+  if (![`localhost:${PORT}`, `127.0.0.1:${PORT}`].includes(req.headers.host)) return send(403, 'text/plain', 'Proibido');
+  const url = new URL(req.url, `http://localhost:${PORT}`);
+  if (url.pathname === '/' || url.pathname.startsWith('/assets/') || /^\/[\w.-]+\.(svg|png|webmanifest|json|js)$/.test(url.pathname)) {
+    const file = path.normalize(path.join(DIST, url.pathname === '/' ? 'index.html' : url.pathname));
+    if (!file.startsWith(DIST) || !fs.existsSync(file)) return send(404, 'text/plain', 'Rode npm run build dentro da pasta app.');
+    return send(200, TYPES[path.extname(file)] || 'application/octet-stream', fs.readFileSync(file));
+  }
+  if (url.pathname === '/ical') {
+    if (req.headers['x-calendario'] !== '1') return send(403, 'text/plain', 'Proibido');
+    try { return send(200, 'text/calendar', await download(url.searchParams.get('url'))); }
+    catch (e) { return send(502, 'text/plain', e.message); }
+  }
+  send(404, 'text/plain', 'Não encontrado');
+}).listen(PORT, '127.0.0.1', () => console.log(`Calendário em http://localhost:${PORT}  (feche esta janela para parar)`));

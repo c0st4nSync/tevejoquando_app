@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "export:txt": "node scripts/export-txt.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
